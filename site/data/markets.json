@@ -1,0 +1,1493 @@
+{
+ "asof": "1 Dec 2026",
+ "periodLabel": "Nov",
+ "asofNote": "Market closes as of Mon 30 Nov 2026. Macro = latest official release.",
+ "theme": "November 2026 in one line: an AI-led tech sell-off (Nvidia leadership turmoil, doubts over AI capex) plus central banks still hiking against energy-driven inflation from the Iran conflict. Oil had its biggest monthly fall in six years, and money rotated out of AI-heavy markets (US, Korea, Taiwan, Japan) into India.",
+ "regions": [
+  {
+   "id": "us",
+   "name": "United States",
+   "short": "US",
+   "verdict": "Weak month, still up for the year",
+   "tone": "down",
+   "answer": "US stocks had a rough November. The S&P 500 fell 3.1%, its third monthly loss in a row, and the Nasdaq fell 3.8%. Investors started questioning whether the huge AI spending will pay off, and the Fed is expected to raise rates again on 9 December. Underneath, the economy is strong: Q3 GDP grew 4.3% annualised and unemployment is 4.1%. The S&P 500 is still up about 7% this year. In short: a strong economy, sticky inflation and a Fed that is tightening, with a market that has become nervous about AI valuations. That looks late-cycle.",
+   "headline": {
+    "label": "S&P 500",
+    "level": "7,344.73",
+    "m1": -3.1,
+    "ytd": 7.3
+   },
+   "indices": [
+    {
+     "name": "S&P 500",
+     "level": "7,344.73",
+     "m1": -3.1,
+     "ytd": 7.3,
+     "what": "500 large US companies, weighted by market value. The default 'US market' number.",
+     "read": "Tech is about a third of the index, so AI news moves it a lot."
+    },
+    {
+     "name": "Nasdaq Composite",
+     "level": "24,479.21",
+     "m1": -3.8,
+     "ytd": 5.3,
+     "what": "All Nasdaq-listed stocks. Heavy in tech and growth.",
+     "read": "A falling Nasdaq versus the Dow = rotation out of growth/tech."
+    },
+    {
+     "name": "Dow Jones",
+     "level": "50,823.73",
+     "m1": -1.8,
+     "ytd": 5.7,
+     "what": "30 blue-chip companies, price-weighted (high-priced shares count more).",
+     "read": "Narrow; held up better because it has less AI/semis weight."
+    },
+    {
+     "name": "Russell 2000",
+     "level": "2,751.26",
+     "m1": null,
+     "ytd": 10.9,
+     "what": "2,000 small US companies. More domestic and more debt-sensitive.",
+     "read": "Beating the S&P this year = market breadth is wider than just mega-cap tech."
+    }
+   ],
+   "drivers": [
+    "AI sell-off: tech fell 9.7% in November and the semiconductor index 11.7%. Questions over AI capex returns and how data centres are financed, plus Jensen Huang's resignation as Nvidia CEO, hit the leaders.",
+    "At the 20 Nov low the S&P 500 was 11.6% below its 6 Oct record (correction territory). A five-session rebound into month-end cut the loss to 3.1%.",
+    "Rates: hot October inflation (+0.4% m/m) means a December hike is priced as near-certain. That pushes up discount rates and hurts long-duration growth stocks.",
+    "Oil had its steepest monthly drop in six years on hopes of US–Iran de-escalation, which dragged down the energy sector."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "4.3%",
+     "sub": "Q3 2026, annualised q/q (2nd est.)",
+     "trend": "up",
+     "note": "Up from 2.2% in Q2. Consumer spending and AI investment did the lifting. US GDP is quoted annualised; divide by roughly 4 to compare with UK/EU quarterly figures (≈1.1% q/q)."
+    },
+    "cpi": {
+     "value": "3.7%",
+     "sub": "Sep 2026 y/y (Oct: +0.4% m/m)",
+     "trend": "up",
+     "note": "No y/y figure for October: the 2025 shutdown left no October 2025 base. Core CPI has run at +0.3% m/m for three months, and core PCE (the Fed's preferred gauge) is 3.3%."
+    },
+    "unemp": {
+     "value": "4.1%",
+     "sub": "Oct 2026",
+     "trend": "down",
+     "note": "Payrolls +165k vs 59k expected. The labour market is tight, which keeps the Fed hawkish."
+    }
+   },
+   "policy": {
+    "bank": "Federal Reserve (FOMC)",
+    "rate": "3.75–4.00%",
+    "rateName": "Fed funds target range",
+    "last": "Held 28 Oct (10–2, two dissents wanted a hike). Last hike: Sep 2026",
+    "next": "9 Dec 2026, hike to 4.00–4.25% almost fully priced",
+    "stance": "tightening",
+    "summary": "Under Chair Kevin Warsh the Fed is in tightening mode because inflation has been above 2% for five years and the energy shock is feeding into core prices. Governor Waller has floated a 50bp move.",
+    "uk": "UK equivalent: Bank Rate set by the Bank of England MPC."
+   },
+   "cycle": {
+    "phase": "Late expansion",
+    "pos": 0.42,
+    "why": "Above-trend growth, a tight labour market, inflation above target and a central bank raising rates: classic late-cycle. The risk is that rate hikes plus an AI-capex pullback tip it into slowdown."
+   },
+   "sectors": [
+    {
+     "name": "Information Technology",
+     "status": "under",
+     "move": "Nov −9.7%",
+     "news": "AI-capex doubts and Nvidia leadership turmoil. Memory/semis names (Micron, SanDisk) fell hardest. The sector rebounded into month-end as dip-buyers returned."
+    },
+    {
+     "name": "Energy",
+     "status": "under",
+     "move": "Nov ≈ −10% · YTD +38%",
+     "news": "Crude's steepest monthly fall in six years on US–Iran de-escalation hopes. Still the best sector of 2026 because of the war-driven oil spike."
+    },
+    {
+     "name": "Communication Services",
+     "status": "out",
+     "move": "1M +4.7% · YTD −6.6%",
+     "news": "Alphabet led the rebound and the sector topped November. It is still the worst sector year-to-date."
+    },
+    {
+     "name": "Consumer Discretionary",
+     "status": "out",
+     "move": "1M +4.2%",
+     "news": "Strong Thanksgiving/holiday sales lifted retailers into month-end."
+    },
+    {
+     "name": "Health Care",
+     "status": "out",
+     "move": "YTD ≈ +20%",
+     "news": "A defensive winner this year; strategists are positive on biotech and life-science tools."
+    },
+    {
+     "name": "Consumer Staples",
+     "status": "out",
+     "move": "YTD ≈ +21%",
+     "news": "One of the best sectors of 2026 as a safe haven, but it was the worst sector on 30 Nov as money rotated back into tech."
+    },
+    {
+     "name": "Industrials",
+     "status": "inline",
+     "move": "1M −2.0%",
+     "news": "Fell less than the index; AI-infrastructure build-out (power, grid) supports demand."
+    },
+    {
+     "name": "Financials",
+     "status": "inline",
+     "move": "—",
+     "news": "Banks fell mid-month on worries about economic spill-over if AI spending is cut. Higher rates help net interest margins."
+    }
+   ],
+   "structure": [
+    "The world's largest and deepest equity market, dominated by mega-cap tech (the AI leaders).",
+    "Highly profitable companies with high return on equity, which is why US valuations (P/E) are structurally above other markets.",
+    "The US dollar is the reserve currency; US rates set the global cost of capital.",
+    "Consumer-driven economy (about 68% of GDP)."
+   ],
+   "watch": [
+    "Fed decision 9 Dec plus new dot plot",
+    "November CPI 10 Dec",
+    "AI capex guidance from hyperscalers / Nvidia",
+    "Oil and US–Iran talks"
+   ],
+   "sources": [
+    {
+     "t": "S&P 500 Nov close & monthly change (CEO Economy)",
+     "u": "https://ceoeconomy.com/article/nyse-market-close-2026-11-30"
+    },
+    {
+     "t": "S&P 500 third straight monthly loss (TokenPost)",
+     "u": "https://www.tokenpost.com/news/investing/66083"
+    },
+    {
+     "t": "Sector performance (Fidelity)",
+     "u": "https://digital.fidelity.com/prgw/digital/research/sector"
+    },
+    {
+     "t": "Q3 GDP revised to 4.3% (Reuters via WHBL)",
+     "u": "https://whbl.com/2026/11/25/us-inflation-rises-further-in-october/"
+    },
+    {
+     "t": "October CPI — no y/y published (US Inflation Calculator)",
+     "u": "https://www.usinflationcalculator.com/?p=73397"
+    },
+    {
+     "t": "October jobs report (CNBC)",
+     "u": "https://www.cnbc.com/2026/11/06/jobs-report-october-2026.html"
+    },
+    {
+     "t": "Fed December hike pricing (Blofin)",
+     "u": "https://blofin.com/academy/education/tradfi/fed-rate-hike-december-2026"
+    },
+    {
+     "t": "10Y Treasury 4.93% on 30 Nov (econlearn / US Treasury par curve)",
+     "u": "https://www.econlearn.org/economy-today/treasury-yields"
+    },
+    {
+     "t": "FOMC Sep 2026 projections (Fed Gazette)",
+     "u": "https://fedgazette.com/fomc-projections/"
+    },
+    {
+     "t": "SEP longer-run unemployment 4.2% (BondSavvy)",
+     "u": "https://www.bondsavvy.com/fixed-income-investments-blog/fed-dot-plot"
+    }
+   ],
+   "bond": {
+    "name": "10Y Treasury",
+    "y": "4.93%",
+    "chg": "≈ flat in Nov",
+    "note": "2Y rose ~15bp to 4.74% on Fed-hike bets, so the 2s10s curve flattened to +19bp. The 10Y peaked at 5.15% on 13 Nov."
+   },
+   "targets": {
+    "mandate": "Dual mandate: maximum employment and stable prices (2% inflation, measured by PCE).",
+    "rows": [
+     {
+      "k": "Inflation",
+      "target": "2% (PCE)",
+      "actual": "3.3% core PCE · 3.7% CPI",
+      "status": "above",
+      "note": "Five years above target. This is why the Fed is hiking."
+     },
+     {
+      "k": "Unemployment",
+      "target": "No fixed target; FOMC longer-run estimate 4.2%",
+      "actual": "4.1%",
+      "status": "on",
+      "note": "At or slightly below the 'natural' rate, so the labour market is tight."
+     },
+     {
+      "k": "Policy rate vs neutral",
+      "target": "Neutral ≈ 3.2% (FOMC longer-run median)",
+      "actual": "3.75–4.00%",
+      "status": "above",
+      "note": "Above neutral = restrictive. The Sep 2026 projections see 4.1% by end-2026."
+     },
+     {
+      "k": "GDP growth",
+      "target": "Trend ≈ 2.0% (FOMC longer-run)",
+      "actual": "4.3% annualised (Q3)",
+      "status": "above",
+      "note": "Running well above trend."
+     }
+    ]
+   }
+  },
+  {
+   "id": "uk",
+   "name": "United Kingdom",
+   "short": "UK",
+   "verdict": "Flat month, solid year",
+   "tone": "flat",
+   "answer": "The UK held up far better than the US in November. The FTSE 100 was roughly flat (about −0.3%), because it has little AI/tech exposure and lots of banks, miners, energy and defensives. It is up about 8% this year. Domestically focused mid-caps did worse: the FTSE 250 fell for a third month after the Bank of England raised Bank Rate to 4% on 5 November, its first hike since 2023, with inflation at 3.6% and heading toward 5%. Housebuilders were hit hard (Vistry −75%). The economy is actually growing well: Q3 GDP was +0.7% q/q.",
+   "headline": {
+    "label": "FTSE 100",
+    "level": "10,695.16",
+    "m1": -0.3,
+    "ytd": 7.7
+   },
+   "indices": [
+    {
+     "name": "FTSE 100",
+     "level": "10,695.16",
+     "m1": -0.3,
+     "ytd": 7.7,
+     "what": "The 100 largest LSE-listed companies. About 75% of their revenue comes from overseas.",
+     "read": "Tracks global commodities, banks and the pound more than the UK economy. A weaker pound usually helps it."
+    },
+    {
+     "name": "FTSE 250",
+     "level": "≈24,150",
+     "m1": null,
+     "ytd": null,
+     "what": "The next 250 companies: mid-caps, much more UK-domestic.",
+     "read": "The better gauge of UK economic sentiment. It is falling on rate-hike fears (third straight monthly fall)."
+    },
+    {
+     "name": "FTSE All-Share",
+     "level": "5,766.42",
+     "m1": null,
+     "ytd": null,
+     "what": "About 600 companies, roughly 98% of UK market value.",
+     "read": "The broad UK benchmark, closest to what the S&P 500 is for the US."
+    }
+   ],
+   "drivers": [
+    "Low tech weight shielded the FTSE 100 from the AI rout (it fell 5.1% in the week to 20 Nov but recovered 3.4% the next week).",
+    "Energy had its worst month since April 2025 (−9.2%) as oil fell. Miners swung with metals prices.",
+    "BoE hike to 4% plus a possible further hike on 17 Dec weighed on rate-sensitive mid-caps and housebuilders.",
+    "Vistry collapsed 75% on a profit warning and a planned £500m equity raise, signalling a weakening housing market."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "+0.7%",
+     "sub": "Q3 2026 q/q (1.9% y/y)",
+     "trend": "up",
+     "note": "Fastest quarterly growth in about 2½ years. Services (AI/cloud activity) drove it. The UK quotes GDP quarter-on-quarter, not annualised like the US."
+    },
+    "cpi": {
+     "value": "3.6%",
+     "sub": "Oct 2026 y/y",
+     "trend": "up",
+     "note": "A one-year high, driven by energy costs from the Middle East conflict. The BoE expects about 5% by mid-2027."
+    },
+    "unemp": {
+     "value": "4.6%",
+     "sub": "Jul–Sep 2026 (ONS LFS)",
+     "trend": "down",
+     "note": "Down 0.3pp on the quarter and the year. The ONS flags Labour Force Survey quality caveats."
+    }
+   },
+   "policy": {
+    "bank": "Bank of England (MPC)",
+    "rate": "4.00%",
+    "rateName": "Bank Rate",
+    "last": "Hiked +25bp on 5 Nov (8–1; Mann wanted +50bp). First rise since Aug 2023",
+    "next": "17 Dec 2026, a further hike is being priced",
+    "stance": "tightening",
+    "summary": "The MPC judges that enough inflationary pressure is 'in the pipeline' from energy to justify hiking, even with limited second-round effects so far.",
+    "uk": "This is the UK equivalent of the US Fed funds rate."
+   },
+   "cycle": {
+    "phase": "Expansion",
+    "pos": 0.33,
+    "why": "Growth is accelerating and unemployment is falling, but inflation is rising and the BoE has started tightening. The economy is moving from mid-expansion toward late-cycle."
+   },
+   "sectors": [
+    {
+     "name": "Energy (Shell, BP)",
+     "status": "under",
+     "move": "Nov −9.2%",
+     "news": "Worst month since April 2025 as oil fell for the first time in five months."
+    },
+    {
+     "name": "Housebuilders",
+     "status": "under",
+     "move": "Vistry −75% (30 Nov)",
+     "news": "Vistry's profit warning and equity raise hit the whole sector. Higher mortgage rates are cooling housing."
+    },
+    {
+     "name": "Banks (HSBC, Lloyds, NatWest)",
+     "status": "inline",
+     "move": "—",
+     "news": "Rate hikes support net interest margins, but the sector sold off ahead of the BoE decision and on growth worries."
+    },
+    {
+     "name": "Miners (Glencore, Antofagasta)",
+     "status": "inline",
+     "move": "volatile",
+     "news": "Led the declines on 18 Nov as metals fell, then led the 30 Nov recovery on firmer copper."
+    },
+    {
+     "name": "Healthcare & defensives",
+     "status": "out",
+     "move": "—",
+     "news": "Healthcare and industrials led gains on 12 Nov. Defensives fit a market worried about growth and rates."
+    },
+    {
+     "name": "FTSE 250 mid-caps",
+     "status": "under",
+     "move": "3rd monthly fall",
+     "news": "The most UK-domestic part of the market is the most exposed to higher Bank Rate."
+    }
+   ],
+   "structure": [
+    "Value-heavy market: financials, energy, mining, pharma, consumer staples. Little tech.",
+    "FTSE 100 earnings are mostly overseas, so the index ≠ the UK economy.",
+    "Trades on lower valuations than the US; high dividend yields.",
+    "Services economy (about 80% of output); London as a global financial centre."
+   ],
+   "watch": [
+    "BoE decision 17 Dec",
+    "November CPI (mid-Dec)",
+    "Sterling and gilt yields",
+    "Commodity prices (oil, copper)"
+   ],
+   "sources": [
+    {
+     "t": "FTSE 100 30 Nov close (BBN Times)",
+     "u": "https://www.bbntimes.com/financial/ftse-100-closes-flat-at-10-695-16-as-vistry-s-75-collapse-sinks-housebuilders"
+    },
+    {
+     "t": "FTSE 250 third monthly fall (Reuters via Euronext)",
+     "u": "https://live.euronext.com/en/financial-news/uks-ftse-100-rises-commodities-boost-energy-mining-stocks"
+    },
+    {
+     "t": "BoE Monetary Policy Report Nov 2026",
+     "u": "https://www.bankofengland.co.uk/monetary-policy-report/2026/november-2026"
+    },
+    {
+     "t": "UK Q3 GDP +0.7% (CNBC)",
+     "u": "https://www.cnbc.com/2026/11/12/uk-gdp-third-quarter-2026.html"
+    },
+    {
+     "t": "ONS Employment in the UK, Nov 2026",
+     "u": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/employmentintheuk/november2026"
+    },
+    {
+     "t": "UK inflation 3.6% (Newzino)",
+     "u": "https://newzino.com/story/bank-of-england-rate-hike-2026"
+    },
+    {
+     "t": "10Y gilt 5.166%, −11.7bp in Nov (Longbridge)",
+     "u": "https://longbridge.com/en/news/307244845"
+    },
+    {
+     "t": "Neutral-rate estimates by central bank (Naga)",
+     "u": "https://naga.com/en/news-and-analysis/articles/when-will-interest-rates-go-down"
+    }
+   ],
+   "bond": {
+    "name": "10Y gilt",
+    "y": "5.17%",
+    "chg": "−12bp in Nov",
+    "note": "Peaked at 5.39% on 17 Nov; 2s10s +29bp. Gilt yields above Treasuries reflect UK inflation and fiscal risk premia."
+   },
+   "targets": {
+    "mandate": "Price stability: 2% CPI inflation, set by the government (the Chancellor's remit letter). Subject to that, support the government's growth and employment objectives.",
+    "rows": [
+     {
+      "k": "Inflation",
+      "target": "2% (CPI)",
+      "actual": "3.6%",
+      "status": "above",
+      "note": "The BoE expects about 5% by mid-2027 before it falls back."
+     },
+     {
+      "k": "Unemployment",
+      "target": "No target",
+      "actual": "4.6%",
+      "status": "na",
+      "note": "Falling, which adds to pay and inflation pressure."
+     },
+     {
+      "k": "Policy rate vs neutral",
+      "target": "Neutral ≈ 3% (MPC members' estimates)",
+      "actual": "4.00%",
+      "status": "above",
+      "note": "Restrictive, and moving higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "eu",
+   "name": "Europe / Euro area",
+   "short": "Europe",
+   "verdict": "Small loss, near record highs",
+   "tone": "flat",
+   "answer": "Europe had a small loss in November. The STOXX 600 slipped about 1% and finished at 643.92, not far from the record it set earlier in the month. It suffered its worst week since March (−5.8% to 20 Nov) in the AI sell-off, then recovered. Banks and defence were the bright spots. The bigger problem is stagflation-lite: euro-area inflation hit 4.0% in October while growth slowed to 0.4% q/q. The ECB (deposit rate 2.50%) is leaning toward another hike on 17 December.",
+   "headline": {
+    "label": "STOXX Europe 600",
+    "level": "643.92",
+    "m1": -1.0,
+    "ytd": null
+   },
+   "indices": [
+    {
+     "name": "STOXX Europe 600",
+     "level": "643.92",
+     "m1": -1.0,
+     "ytd": null,
+     "what": "600 large/mid caps across 17 European countries, including the UK and Switzerland.",
+     "read": "The broad 'Europe' number. Heavy in financials, industrials and healthcare. November change is approximate: sources give −0.4% to −1.5%."
+    },
+    {
+     "name": "Euro Stoxx 50",
+     "level": "≈6,090",
+     "m1": null,
+     "ytd": null,
+     "what": "50 euro-area blue chips (ASML, LVMH, SAP, Siemens, TotalEnergies).",
+     "read": "The euro-only bellwether; more tech and luxury than the STOXX 600."
+    },
+    {
+     "name": "DAX (Germany)",
+     "level": "25,373.68",
+     "m1": null,
+     "ytd": null,
+     "what": "40 largest German companies; a total-return index (dividends reinvested).",
+     "read": "Exporters and industrials; sensitive to China and global manufacturing."
+    },
+    {
+     "name": "CAC 40 (France)",
+     "level": "8,150.11",
+     "m1": null,
+     "ytd": null,
+     "what": "40 largest French companies.",
+     "read": "Luxury-heavy, so it is a read on Chinese/global high-end consumers."
+    }
+   ],
+   "drivers": [
+    "AI-linked unwind: the DAX fell 7.3% and the STOXX 600 5.8% in the week to 20 Nov.",
+    "Banks rallied on M&A (Crédit Agricole Italia–Banco BPM) and strong UniCredit results; defence led the 9 Nov rally.",
+    "Hot inflation (4.0%) raised ECB hike odds, which weighs on valuations.",
+    "Late-month rebound led by miners, banks and chipmakers; the euro is near a 19-month low against the dollar."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "+0.4%",
+     "sub": "Q3 2026 q/q (1.3% y/y)",
+     "trend": "down",
+     "note": "Slowing from +0.6% in Q2. Spain is the growth engine; Germany is near flat."
+    },
+    "cpi": {
+     "value": "4.0%",
+     "sub": "Oct 2026 HICP y/y",
+     "trend": "up",
+     "note": "A three-year high from energy (energy inflation about 19%). The November flash is out 1 Dec (consensus 3.9%); the ECB sees a peak of about 4.5% in January."
+    },
+    "unemp": {
+     "value": "6.5%",
+     "sub": "Sep 2026",
+     "trend": "flat",
+     "note": "Near record lows for the euro area. Labour markets are still tight."
+    }
+   },
+   "policy": {
+    "bank": "European Central Bank",
+    "rate": "2.50%",
+    "rateName": "Deposit facility rate (MRO 2.65%)",
+    "last": "Held 29 Oct after hikes in Jun and Sep 2026",
+    "next": "17 Dec 2026, a hike to 2.75% is in play",
+    "stance": "tightening",
+    "summary": "A 'hawkish pause'. October minutes show a sizeable group was already ready to hike. Lagarde has announced her departure.",
+    "uk": "UK equivalent: Bank Rate (BoE). The ECB steers with its deposit rate, not its main refinancing rate."
+   },
+   "cycle": {
+    "phase": "Slowdown",
+    "pos": 0.58,
+    "why": "Growth is decelerating while inflation rises from an energy shock: stagflation-lite. The ECB is tightening into a slowing economy, which is a classic slowdown signal."
+   },
+   "sectors": [
+    {
+     "name": "Banks",
+     "status": "out",
+     "move": "—",
+     "news": "M&A (Crédit Agricole Italia / Banco BPM) and UniCredit results. Higher ECB rates lift margins, but banks fell 3.3% on 25 Nov in the risk-off."
+    },
+    {
+     "name": "Aerospace & Defence",
+     "status": "out",
+     "move": "led 9 Nov rally (+4.2%)",
+     "news": "European rearmament spending remains a multi-year tailwind."
+    },
+    {
+     "name": "Technology / Semis (ASML, SAP)",
+     "status": "under",
+     "move": "—",
+     "news": "Caught in the AI sell-off; still uncertain ahead of US regulatory hearings."
+    },
+    {
+     "name": "Energy",
+     "status": "under",
+     "move": "—",
+     "news": "Oil's sharp November fall hit oil majors."
+    },
+    {
+     "name": "Basic Resources (miners)",
+     "status": "inline",
+     "move": "volatile",
+     "news": "Led the declines on 18 Nov, then led the recovery into 1 Dec on firmer metals."
+    },
+    {
+     "name": "Utilities",
+     "status": "inline",
+     "move": "+1.1% (1 Dec)",
+     "news": "Supported by renewables; defensive when growth slows."
+    }
+   ],
+   "structure": [
+    "Industrials, financials, luxury and healthcare; little big tech apart from ASML/SAP.",
+    "Export-oriented, especially Germany, so sensitive to China and global trade (US–EU 15% tariff deal).",
+    "Lower valuations than the US.",
+    "One central bank (ECB) but 20+ fiscal policies; energy-import dependent."
+   ],
+   "watch": [
+    "Nov HICP flash (1 Dec)",
+    "ECB decision 17 Dec",
+    "Gas/energy prices",
+    "German fiscal spending; manufacturing PMIs"
+   ],
+   "sources": [
+    {
+     "t": "STOXX 600 30 Nov close (BigGo Finance)",
+     "u": "https://finance.biggo.com/news/c372f25b-1f44-43d7-a1bb-624a047d23c0"
+    },
+    {
+     "t": "STOXX 600 heads for monthly decline (Yahoo/Reuters)",
+     "u": "https://uk.finance.yahoo.com/news/european-stocks-extend-recovery-stoxx-095800133.html"
+    },
+    {
+     "t": "European stocks recover AI losses (CEO Economy)",
+     "u": "https://ceoeconomy.com/article/european-stocks-rebound-week-stoxx-600-dax-ftse-ecb-hike"
+    },
+    {
+     "t": "Eurozone inflation hits 4% (Euronews)",
+     "u": "https://www.euronews.com/2026/11/04/eurozone-inflation-hits-4-which-countries-saw-prices-jump-the-most"
+    },
+    {
+     "t": "Eurostat Q3 GDP flash",
+     "u": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-13112026-ap"
+    },
+    {
+     "t": "Eurostat unemployment 6.5%",
+     "u": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-30102026-bp"
+    },
+    {
+     "t": "ECB holds at 2.5% (CNBC)",
+     "u": "https://www.cnbc.com/2026/10/29/european-central-bank-interest-rates.html"
+    },
+    {
+     "t": "Germany 10Y 3.25% (Trading Economics)",
+     "u": "https://tradingeconomics.com/germany/government-bond-yield"
+    },
+    {
+     "t": "Neutral-rate estimates by central bank (Naga)",
+     "u": "https://naga.com/en/news-and-analysis/articles/when-will-interest-rates-go-down"
+    }
+   ],
+   "bond": {
+    "name": "10Y Bund (Germany)",
+    "y": "3.25%",
+    "chg": "—",
+    "note": "The euro-area benchmark. Peripheral spreads (Italy, France) over Bunds measure fiscal stress."
+   },
+   "targets": {
+    "mandate": "Price stability: 2% HICP inflation over the medium term (symmetric).",
+    "rows": [
+     {
+      "k": "Inflation",
+      "target": "2% (HICP)",
+      "actual": "4.0%",
+      "status": "above",
+      "note": "Twice the target and expected to peak at about 4.5% in January."
+     },
+     {
+      "k": "Unemployment",
+      "target": "No target",
+      "actual": "6.5%",
+      "status": "na",
+      "note": "Close to record lows."
+     },
+     {
+      "k": "Policy rate vs neutral",
+      "target": "Neutral ≈ 1.75–2.50% (ECB chief economist)",
+      "actual": "2.50%",
+      "status": "on",
+      "note": "At the top of the neutral range, so only just restrictive. That is why hawks want more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "jp",
+   "name": "Japan",
+   "short": "Japan",
+   "verdict": "Sharp month, strong year",
+   "tone": "down",
+   "answer": "Japan fell about 5% in November, a second monthly loss. The Nikkei 225 is chip/AI-heavy (Advantest, Tokyo Electron, SoftBank), so it briefly entered a bear market in the AI sell-off. It bounced back above 60,000 on 30 Nov and is still up about 19% this year. The economy is soft: Q3 GDP shrank 0.1% annualised as households cut spending on high living costs. But inflation is above 2% and the yen is near 160/$, so the BoJ is still expected to hike to 1.50% on 18 Dec, its third hike of 2026.",
+   "headline": {
+    "label": "Nikkei 225",
+    "level": "60,070.75",
+    "m1": -5.0,
+    "ytd": 19.3
+   },
+   "indices": [
+    {
+     "name": "Nikkei 225",
+     "level": "60,070.75",
+     "m1": -5.0,
+     "ytd": 19.3,
+     "what": "225 large Japanese stocks, price-weighted, so a few high-priced chip/tech names dominate.",
+     "read": "Behaves like a Japanese 'Nasdaq-lite'. Record 72,366 on 25 Jun 2026; now about 17% below. YTD computed from the 2025 close (50,339)."
+    },
+    {
+     "name": "TOPIX",
+     "level": "3,878.66",
+     "m1": null,
+     "ytd": null,
+     "what": "All large Prime-market stocks, weighted by market value.",
+     "read": "The better gauge of the whole market: more banks, industrials and domestics, so it falls less in AI sell-offs."
+    }
+   ],
+   "drivers": [
+    "The global AI sell-off hit chip and AI-hardware stocks. The Nikkei and Taiwan's TAIEX entered a technical bear market in early November, then rebounded about 6% the following week.",
+    "One single-day fall of more than 2,800 points, the third-largest point drop in the Nikkei's history.",
+    "BoJ hike expectations (83% of economists expect December) support banks but pressure valuations.",
+    "A weak yen (~159–160/$) flatters exporters' earnings in yen terms."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "−0.1%",
+     "sub": "Q3 2026 annualised (≈0.0% q/q)",
+     "trend": "down",
+     "note": "First contraction in a year. Consumption −0.3% while capex rose 1.6%; net exports were a drag."
+    },
+    "cpi": {
+     "value": "2.2%",
+     "sub": "Oct 2026 core CPI y/y (ex fresh food)",
+     "trend": "up",
+     "note": "Above the 2% target for a second month. The BoJ now says underlying inflation is consistent with 2%, its first such assessment since 2013."
+    },
+    "unemp": {
+     "value": "2.4%",
+     "sub": "Sep 2026",
+     "trend": "down",
+     "note": "Very tight labour market; the jobs-to-applicants ratio is 1.19."
+    }
+   },
+   "policy": {
+    "bank": "Bank of Japan",
+    "rate": "1.25%",
+    "rateName": "Short-term policy rate",
+    "last": "Held 30 Oct (8–1). Hiked to 1.25% in Sep, the highest since 1995",
+    "next": "17–18 Dec 2026, hike to 1.50% expected",
+    "stance": "tightening",
+    "summary": "Normalising after decades of near-zero rates. Governor Ueda says rates should keep rising; three hikes in one year would be a 37-year first.",
+    "uk": "UK equivalent: Bank Rate. Japan is the only major economy where 'tightening' means moving away from ultra-low rates."
+   },
+   "cycle": {
+    "phase": "Slowdown",
+    "pos": 0.62,
+    "why": "Output stalled in Q3, but inflation is above target and the central bank is still tightening. That is a slowdown with an inflation problem, made worse by imported energy and a weak yen."
+   },
+   "sectors": [
+    {
+     "name": "Semiconductors & AI hardware",
+     "status": "under",
+     "move": "led the bear-market dip",
+     "news": "Advantest, Tokyo Electron, Furukawa Electric, Fujikura, Kioxia: hit hardest in the AI rout, then led the 30 Nov rebound."
+    },
+    {
+     "name": "Banks",
+     "status": "out",
+     "move": "—",
+     "news": "Each BoJ hike widens lending margins after decades of near-zero rates."
+    },
+    {
+     "name": "Exporters / Autos",
+     "status": "inline",
+     "move": "—",
+     "news": "A yen near 160 boosts translated profits, but automakers lagged on 11 Nov and face tariff headwinds."
+    },
+    {
+     "name": "Domestic consumer / retail",
+     "status": "under",
+     "move": "—",
+     "news": "Household spending fell in Q3 as inflation outpaced real wage gains."
+    },
+    {
+     "name": "Defence / heavy industry",
+     "status": "out",
+     "move": "YTD",
+     "news": "PM Takaichi's defence and constitutional push has supported Mitsubishi Heavy and peers in 2026."
+    }
+   ],
+   "structure": [
+    "Exporters, manufacturing, autos, electronics and semiconductor equipment.",
+    "Corporate governance reform (TSE push on capital efficiency, buybacks, unwinding cross-shareholdings).",
+    "Ageing population and labour shortage, so wage growth is now structural.",
+    "Leaving decades of deflation: the BoJ is normalising rates."
+   ],
+   "watch": [
+    "BoJ 18 Dec",
+    "Yen (intervention risk near 160)",
+    "Q3 GDP revision 8 Dec",
+    "Shunto 2027 wage talks"
+   ],
+   "sources": [
+    {
+     "t": "Nikkei 30 Nov close and November ≈ −5% (BBN Times)",
+     "u": "https://www.bbntimes.com/financial/nikkei-225-surges-2-32-to-60-070-75-as-kioxia-and-chip-stocks-lead-rebound"
+    },
+    {
+     "t": "Nikkei/TOPIX close (CNBC)",
+     "u": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html"
+    },
+    {
+     "t": "Nikkei history and record (Macrotrends)",
+     "u": "https://www.macrotrends.net/2593/nikkei-225-index-historical-chart-data"
+    },
+    {
+     "t": "Q3 GDP −0.1% annualised (Investinglive)",
+     "u": "https://investinglive.com/news/japan-q3-gdp-shrinks-0-1-annualised-vs-0-3-expected-as-exports-and-consumers-weigh/"
+    },
+    {
+     "t": "Core CPI 2.2% (Reuters via Yahoo)",
+     "u": "https://finance.yahoo.com/economy/policy/articles/japans-core-inflation-accelerates-october-021629502.html"
+    },
+    {
+     "t": "Unemployment 2.4% (Trading Economics)",
+     "u": "https://tradingeconomics.com/japan/unemployment-rate/news/596475"
+    },
+    {
+     "t": "BoJ holds at 1.25% (ICIS)",
+     "u": "https://www.icis.com/explore/resources/news/2026/10/30/11239606/japan-central-bank-keeps-policy-rate-at-1-25-dec-rate-hike-likely"
+    },
+    {
+     "t": "Japan 10Y historical data (Investing.com)",
+     "u": "https://www.investing.com/rates-bonds/japan-10-year-bond-yield-historical-data"
+    }
+   ],
+   "bond": {
+    "name": "10Y JGB",
+    "y": "2.64%",
+    "chg": "down from ~2.9% mid-Nov",
+    "note": "Far above where it sat for decades (near 0%); rising JGB yields reflect BoJ normalisation and fiscal worries, and they pull Japanese money home."
+   },
+   "targets": {
+    "mandate": "Price stability: 2% CPI inflation in a sustainable and stable manner.",
+    "rows": [
+     {
+      "k": "Inflation",
+      "target": "2% (CPI)",
+      "actual": "2.2% core",
+      "status": "on",
+      "note": "The BoJ now judges underlying inflation consistent with 2%, its first such call since 2013."
+     },
+     {
+      "k": "Unemployment",
+      "target": "No target",
+      "actual": "2.4%",
+      "status": "na",
+      "note": "A structural labour shortage."
+     },
+     {
+      "k": "Policy rate vs neutral",
+      "target": "No official figure; BoJ staff research gives a wide ≈1–2.5% range",
+      "actual": "1.25%",
+      "status": "below",
+      "note": "Still at the low end of estimates, so policy is accommodative. That's why the BoJ keeps hiking even with weak GDP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cn",
+   "name": "China & Hong Kong",
+   "short": "China",
+   "verdict": "Weak, policy-dependent",
+   "tone": "down",
+   "answer": "China is a two-speed story. Exports and high-tech manufacturing are booming (exports +35% y/y in October, chip exports +137%). Domestic demand is weak: retail sales grew only 0.4% and investment is down 8.1% year-to-date as property stays stressed. Q3 GDP grew 4.5%, at the bottom of the 4.5–5% target. CPI inflation is just 0.7%, so unlike the West the PBoC is not hiking. Hong Kong's Hang Seng fell 1.7% in November (a fourth monthly decline) and is about 11% lower this year, held back by the global AI sell-off and high US rates.",
+   "headline": {
+    "label": "Hang Seng",
+    "level": "22,902.43",
+    "m1": -1.7,
+    "ytd": -10.6
+   },
+   "indices": [
+    {
+     "name": "CSI 300",
+     "level": "4,114.32",
+     "m1": null,
+     "ytd": null,
+     "what": "300 largest A-shares on the Shanghai and Shenzhen exchanges (mainland, mostly domestic investors).",
+     "read": "Driven by domestic liquidity and policy signals from Beijing more than global flows."
+    },
+    {
+     "name": "Hang Seng",
+     "level": "22,902.43",
+     "m1": -1.7,
+     "ytd": -10.6,
+     "what": "Largest Hong Kong-listed companies, including Chinese tech (Tencent, Alibaba, Meituan).",
+     "read": "The 'international investor's China'; sensitive to US rates and global risk appetite. YTD computed from the 2025 close (≈25,631)."
+    },
+    {
+     "name": "Hang Seng Tech",
+     "level": "3,671.79",
+     "m1": -2.2,
+     "ytd": null,
+     "what": "30 largest tech names listed in Hong Kong.",
+     "read": "A higher-beta China growth gauge."
+    }
+   ],
+   "drivers": [
+    "The Hang Seng rose about 6% in early November, then lost nearly 3,000 points in the global AI sell-off before a late rebound.",
+    "Property stress and disappointing updates weighed on some index members; tech results were mixed.",
+    "High US rates and a strong dollar limit room for Hong Kong (HKD peg)."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "4.5%",
+     "sub": "Q3 2026 y/y (1.2% q/q)",
+     "trend": "up",
+     "note": "Up from 4.3% in Q2 but at the bottom of the 4.5–5% target. Driven by exports and tech manufacturing."
+    },
+    "cpi": {
+     "value": "0.7%",
+     "sub": "Oct 2026 y/y (PPI +5.7%)",
+     "trend": "down",
+     "note": "Near-zero consumer inflation signals weak demand. Factory prices are rising fast on input costs."
+    },
+    "unemp": {
+     "value": "5.1%",
+     "sub": "Oct 2026, urban surveyed",
+     "trend": "down",
+     "note": "A four-month low. Youth unemployment remains far higher."
+    }
+   },
+   "policy": {
+    "bank": "People's Bank of China",
+    "rate": "3.00%",
+    "rateName": "1-year Loan Prime Rate (5Y LPR 3.50%)",
+    "last": "LPR unchanged for many months",
+    "next": "Monthly LPR fixing (~21 Dec)",
+    "stance": "easing bias",
+    "summary": "The opposite problem to the West: with low inflation and weak demand, the PBoC's bias is to ease, but it is choosing stability over big stimulus.",
+    "uk": "No direct UK equivalent. The LPR is a benchmark lending rate quoted by banks under PBoC guidance."
+   },
+   "cycle": {
+    "phase": "Slowdown",
+    "pos": 0.7,
+    "why": "Domestic demand is contracting (property, investment) even as exports boom. Low inflation means policy can support growth, which keeps the 'recovery' option open if Beijing stimulates."
+   },
+   "sectors": [
+    {
+     "name": "High-tech manufacturing / exporters",
+     "status": "out",
+     "move": "output +17.6% y/y",
+     "news": "Chip exports +137% and auto exports +38% in October; exports to the US +33%."
+    },
+    {
+     "name": "Internet / Tech (Tencent, Alibaba)",
+     "status": "under",
+     "move": "HS Tech −2.2% Nov",
+     "news": "Caught in the global AI sell-off; Tencent and Lenovo supported the late-month rebound."
+    },
+    {
+     "name": "Robotics & AI hardware",
+     "status": "out",
+     "move": "strong 30 Nov",
+     "news": "Led Hong Kong's final-session gains."
+    },
+    {
+     "name": "Property",
+     "status": "under",
+     "move": "—",
+     "news": "New-home prices still falling; fixed-asset investment −8.1% YTD."
+    },
+    {
+     "name": "Consumer",
+     "status": "under",
+     "move": "retail sales +0.4%",
+     "news": "Weak household demand; new-car sales below last year for 11 months."
+    }
+   ],
+   "structure": [
+    "State-guided economy; policy and regulation drive sectors.",
+    "Manufacturing and export powerhouse moving up the value chain (EVs, chips, robotics).",
+    "Property was about 25% of the economy; the multi-year slump is a drag on households.",
+    "Capital controls; dual markets (A-shares vs Hong Kong H-shares)."
+   ],
+   "watch": [
+    "Stimulus announcements (Central Economic Work Conference, Dec)",
+    "Property data",
+    "US–China trade/tariffs",
+    "CPI vs PPI gap"
+   ],
+   "sources": [
+    {
+     "t": "Hang Seng November −1.68% (Longbridge)",
+     "u": "https://longbridge.com/en/news/307181119"
+    },
+    {
+     "t": "CSI 300 historical data (Investing.com)",
+     "u": "https://www.investing.com/indices/csi300-historical-data"
+    },
+    {
+     "t": "Q3 GDP 4.5% (gov.cn)",
+     "u": "https://english.www.gov.cn/archive/statistics/202610/19/content_WS6ad5a59bc6d00ca5f9a0dc86.html"
+    },
+    {
+     "t": "October CPI 0.7% (NBS)",
+     "u": "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965808.html"
+    },
+    {
+     "t": "Unemployment 5.1% (Trading Economics)",
+     "u": "https://tradingeconomics.com/china/unemployment-rate/news/601342"
+    },
+    {
+     "t": "October activity data (Spherical Insights)",
+     "u": "https://www.sphericalinsights.com/blogs/china-s-slowdown-deepens-in-october-as-industrial-output-retail-sales-and-investment-miss-estimates-expert-view-by-spherical-insights"
+    },
+    {
+     "t": "China 10Y 1.60% (Trading Economics)",
+     "u": "https://tradingeconomics.com/china/government-bond-yield"
+    },
+    {
+     "t": "China 2026 targets (China Daily)",
+     "u": "https://www.chinadaily.com.cn/a/202603/06/WS69aa0cc3a310d6866eb3bfb7_3.html"
+    }
+   ],
+   "bond": {
+    "name": "10Y CGB",
+    "y": "1.60%",
+    "chg": "−4bp over the month",
+    "note": "Very low yields signal weak demand and low inflation, the opposite of the West."
+   },
+   "targets": {
+    "mandate": "The PBoC targets currency stability and supports growth. The government sets annual targets in the Government Work Report (Mar 2026).",
+    "rows": [
+     {
+      "k": "GDP growth",
+      "target": "4.5–5% (2026)",
+      "actual": "4.5% (Q3)",
+      "status": "on",
+      "note": "At the bottom of the range; the lowest target in 35 years."
+     },
+     {
+      "k": "Inflation",
+      "target": "Around 2% (CPI)",
+      "actual": "0.7%",
+      "status": "below",
+      "note": "Well below target: weak demand and near-deflation."
+     },
+     {
+      "k": "Unemployment",
+      "target": "Around 5.5% (urban surveyed)",
+      "actual": "5.1%",
+      "status": "below",
+      "note": "Better than target (lower is better)."
+     },
+     {
+      "k": "Policy rate vs neutral",
+      "target": "No published neutral rate",
+      "actual": "3.00% 1Y LPR",
+      "status": "na",
+      "note": "Easing bias: the next move is more likely a cut."
+     }
+    ]
+   }
+  },
+  {
+   "id": "in",
+   "name": "India",
+   "short": "India",
+   "verdict": "Best month in 6+ years",
+   "tone": "up",
+   "answer": "India was the standout in November. The Nifty 50 jumped 13.4%, its best month since April 2020, as foreign investors poured in a record ~$16.7bn, rotating out of AI-heavy markets like Korea and Taiwan. The index is back to break-even for 2026 and just 0.7% below its January record. Fundamentals help: Q2 FY27 GDP grew 7.9% and the fall in oil prices is a big plus for an oil importer. The catch is inflation at 6.09%, above the RBI's 6% ceiling, so another rate hike on 4 December is likely.",
+   "headline": {
+    "label": "Nifty 50",
+    "level": "26,150.55",
+    "m1": 13.4,
+    "ytd": 0.1
+   },
+   "indices": [
+    {
+     "name": "Nifty 50",
+     "level": "26,150.55",
+     "m1": 13.4,
+     "ytd": 0.1,
+     "what": "50 largest NSE-listed companies; the main India benchmark.",
+     "read": "Financials-heavy (banks about a third), plus IT services, energy and consumer. Just turned positive for 2026."
+    },
+    {
+     "name": "BSE Sensex",
+     "level": "85,021.02",
+     "m1": 14.2,
+     "ytd": null,
+     "what": "30 large BSE-listed companies; the oldest Indian index.",
+     "read": "Moves almost one-for-one with the Nifty."
+    }
+   ],
+   "drivers": [
+    "Record foreign portfolio inflows (~$16.7bn) as global funds rotated away from AI-heavy Asia.",
+    "Lower oil prices improve India's trade balance and inflation outlook.",
+    "Better-than-expected Q2 earnings; the rupee rose 2.8% vs the dollar, so dollar returns were about +16.6%."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "7.9%",
+     "sub": "Jul–Sep 2026 y/y (Q2 FY27)",
+     "trend": "up",
+     "note": "Beat the 7.6% forecast; strong consumer demand and private investment. Agriculture weak (+2.1%)."
+    },
+    "cpi": {
+     "value": "6.09%",
+     "sub": "Oct 2026 y/y",
+     "trend": "up",
+     "note": "Above the RBI's 2–6% tolerance band; food and energy pressures."
+    },
+    "unemp": {
+     "value": "4.9%",
+     "sub": "Oct 2026 (PLFS, CWS)",
+     "trend": "down",
+     "note": "Urban 6.7%, rural 4.2%."
+    }
+   },
+   "policy": {
+    "bank": "Reserve Bank of India (MPC)",
+    "rate": "5.50%",
+    "rateName": "Policy repo rate",
+    "last": "Hiked +25bp on 7 Oct (first hike since Feb 2023); stance 'calibrated tightening'",
+    "next": "4 Dec 2026, hike or pause (a cut is ruled out)",
+    "stance": "tightening",
+    "summary": "Strong growth gives the RBI room to fight inflation; economists expect a second consecutive hike.",
+    "uk": "UK equivalent: Bank Rate. The repo rate is the RBI's main lending rate to banks."
+   },
+   "cycle": {
+    "phase": "Expansion",
+    "pos": 0.3,
+    "why": "Very strong growth with inflation pushing above the band, and the central bank has started hiking: mid-to-late expansion with overheating risk."
+   },
+   "sectors": [
+    {
+     "name": "Banks / Financials",
+     "status": "out",
+     "move": "Nifty Bank jumped",
+     "news": "Foreign buying concentrated in large banks; higher rates support margins."
+    },
+    {
+     "name": "Oil importers & refiners / OMCs",
+     "status": "out",
+     "move": "—",
+     "news": "Falling crude lowers input costs and India's import bill."
+    },
+    {
+     "name": "Consumer / domestic demand",
+     "status": "inline",
+     "move": "—",
+     "news": "Resilient consumption is driving GDP, but inflation above 6% squeezes real incomes."
+    }
+   ],
+   "structure": [
+    "Domestic consumption-led growth with favourable demographics.",
+    "Structural growth story, so valuations are usually high relative to EM peers.",
+    "Oil importer: oil prices feed straight into inflation, the rupee and the current account.",
+    "Large retail participation (SIP inflows) gives a domestic bid."
+   ],
+   "watch": [
+    "RBI 4 Dec",
+    "November CPI",
+    "FPI flows",
+    "Oil and the rupee"
+   ],
+   "sources": [
+    {
+     "t": "Nifty +13.4% in November (Marketcalls)",
+     "u": "https://www.marketcalls.in/futures-and-options/nifty-monthly-report-november-2026.html"
+    },
+    {
+     "t": "Nifty turns positive for 2026 (Business Recorder)",
+     "u": "https://www.brecorder.com/news/40451302/indias-nifty-50-turns-positive-for-2026-after-best-month-in-over-six-years"
+    },
+    {
+     "t": "GDP 7.9% (Reuters via WIFC)",
+     "u": "https://wifc.com/2026/11/30/indias-gdp-grows-7-9-in-july-september-beating-forecasts/"
+    },
+    {
+     "t": "October CPI 6.09% (Digg summary)",
+     "u": "https://digg.com/world-business/mnz95xh7"
+    },
+    {
+     "t": "Unemployment 4.9% (ThePrint)",
+     "u": "https://theprint.in/economy/indias-unemployment-rate-eases-to-4-9-pc-in-oct-female-participation-rises/3100102/"
+    },
+    {
+     "t": "RBI December policy preview (Genvest)",
+     "u": "https://www.genvest.ai/events/rbi-monetary-policy-december-2026"
+    },
+    {
+     "t": "India 10Y ≈7.26% (Investing.com world bonds)",
+     "u": "https://www.investing.com/rates-bonds/world-government-bonds"
+    }
+   ],
+   "bond": {
+    "name": "10Y G-sec",
+    "y": "≈7.3%",
+    "chg": "—",
+    "note": "High nominal yields with inflation at ~6%; foreign index inclusion supports demand."
+   },
+   "targets": {
+    "mandate": "Flexible inflation targeting: 4% CPI with a 2–6% tolerance band, set by the government.",
+    "rows": [
+     {
+      "k": "Inflation",
+      "target": "4% (band 2–6%)",
+      "actual": "6.09%",
+      "status": "above",
+      "note": "Above the top of the band, which triggers pressure to hike."
+     },
+     {
+      "k": "Unemployment",
+      "target": "No target",
+      "actual": "4.9%",
+      "status": "na",
+      "note": "PLFS current weekly status."
+     },
+     {
+      "k": "Policy rate vs neutral",
+      "target": "No official figure",
+      "actual": "5.50%",
+      "status": "na",
+      "note": "Real rate (repo − CPI) is slightly negative, so policy is not yet restrictive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kr",
+   "name": "South Korea",
+   "short": "Korea",
+   "verdict": "Volatile, chip-driven, up strongly YTD",
+   "tone": "flat",
+   "answer": "Korea is basically a leveraged bet on the AI memory-chip cycle. Samsung and SK hynix dominate the KOSPI, so it was hit hard by the AI sell-off and record foreign selling. It then roared back +6.2% on 30 Nov to 5,221 after authorities expanded the ~₩11tn market stabilisation fund. It is still up about 24% for 2026. The economy is booming on chip exports (Q3 GDP +1.0% q/q, October exports +94% y/y). With inflation at 2.8%, the Bank of Korea hiked to 3.25% on 26 Nov, its third hike this year.",
+   "headline": {
+    "label": "KOSPI",
+    "level": "5,221.17",
+    "m1": null,
+    "ytd": 23.9
+   },
+   "indices": [
+    {
+     "name": "KOSPI",
+     "level": "5,221.17",
+     "m1": null,
+     "ytd": 23.9,
+     "what": "All common stocks on the main KRX board, weighted by market value.",
+     "read": "Samsung Electronics + SK hynix are a very large share, so it trades like a memory-chip index. It has had 12 days of ±6% moves this year."
+    },
+    {
+     "name": "KOSDAQ",
+     "level": "736.55",
+     "m1": null,
+     "ytd": null,
+     "what": "Growth/small-cap board (biotech, tech, entertainment).",
+     "read": "The retail-investor and risk-appetite gauge."
+    }
+   ],
+   "drivers": [
+    "AI sell-off plus heavy foreign selling early and mid-November.",
+    "Huge one-day swings: +6% on 24 Nov on Nvidia leadership news, +6.2% on 30 Nov on the stabilisation fund (foreigners bought ₩2.88tn that day).",
+    "Some foreign banks warn the stabilisation fund and a possible short-selling ban could hurt Korea's MSCI developed-market bid."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "+1.0%",
+     "sub": "Q3 2026 q/q (3.4% y/y)",
+     "trend": "up",
+     "note": "More than 3× the BoK's forecast; chip exports and facility investment. The BoK now sees 3.9% growth for 2026 and 4.1% for 2027."
+    },
+    "cpi": {
+     "value": "2.8%",
+     "sub": "Oct 2026 y/y (core 2.8%)",
+     "trend": "down",
+     "note": "Above the 2% target for a third month; personal services and durable goods."
+    },
+    "unemp": {
+     "value": "—",
+     "sub": "not yet sourced",
+     "trend": "flat",
+     "note": "Filled on the next refresh."
+    }
+   },
+   "policy": {
+    "bank": "Bank of Korea",
+    "rate": "3.25%",
+    "rateName": "Base Rate",
+    "last": "Hiked +25bp on 26 Nov (5–2 vote); third hike of 2026 after Jul and Aug",
+    "next": "Jan 2027",
+    "stance": "tightening",
+    "summary": "Governor Shin Hyun-song called it 'preemptive'. The gap with US rates has narrowed to 0.75pp.",
+    "uk": "UK equivalent: Bank Rate."
+   },
+   "cycle": {
+    "phase": "Expansion",
+    "pos": 0.36,
+    "why": "Export-led boom with above-target inflation and a central bank hiking: firmly in expansion, but highly exposed to a turn in the chip cycle."
+   },
+   "sectors": [
+    {
+     "name": "Semiconductors (Samsung, SK hynix)",
+     "status": "out",
+     "move": "YTD; SK hynix +11% on 30 Nov",
+     "news": "HBM/AI memory demand drove record exports; the most volatile part of the market."
+    },
+    {
+     "name": "KOSDAQ growth / small caps",
+     "status": "under",
+     "move": "—",
+     "news": "Lagged the KOSPI's chip-led moves."
+    },
+    {
+     "name": "Financials",
+     "status": "inline",
+     "move": "—",
+     "news": "Financial firms are paying into the stabilisation fund; rate hikes help margins."
+    }
+   ],
+   "structure": [
+    "Export-driven: semiconductors, autos, shipbuilding, batteries; exports are about 45% of GDP.",
+    "Chaebol-dominated market with a historic 'Korea discount' (governance, low payouts) that the Value-up programme aims to fix.",
+    "Seeking MSCI developed-market status.",
+    "Sensitive to China, the US and the global tech cycle."
+   ],
+   "watch": [
+    "Chip prices / HBM demand",
+    "Foreign flows",
+    "MSCI review",
+    "KRW/USD"
+   ],
+   "sources": [
+    {
+     "t": "KOSPI +6.21% to 5,221.17 (SBS)",
+     "u": "https://news.sbs.co.kr/english/article.do?news_id=N1008870309"
+    },
+    {
+     "t": "KOSPI YTD (MarketScreener)",
+     "u": "https://www.marketscreener.com/news/south-korean-shares-jump-over-6-as-government-boosts-market-stabilisation-fund-ce7851deda89fe23"
+    },
+    {
+     "t": "Bank of Korea decision 26 Nov",
+     "u": "https://www.bok.or.kr/eng/main/main.do"
+    },
+    {
+     "t": "BoK hike details (Edge Consultancy)",
+     "u": "https://edgeconsultancykw.com/bok-rate-decision-november-2026/"
+    },
+    {
+     "t": "Q3 GDP +1.0% (Trading Economics)",
+     "u": "https://tradingeconomics.com/south-korea/gdp-growth/news/595176"
+    },
+    {
+     "t": "Asia 10Y yields (Bloomberg)",
+     "u": "https://www.bloomberg.com/markets/rates-bonds"
+    }
+   ],
+   "bond": {
+    "name": "10Y KTB",
+    "y": "≈3.9%",
+    "chg": "mid-Nov reading",
+    "note": "Rose sharply through 2026 with BoK hikes and the growth boom."
+   },
+   "targets": {
+    "mandate": "Price stability: 2% CPI inflation target (with attention to financial stability).",
+    "rows": [
+     {
+      "k": "Inflation",
+      "target": "2% (CPI)",
+      "actual": "2.8%",
+      "status": "above",
+      "note": "Above target for three months."
+     },
+     {
+      "k": "Unemployment",
+      "target": "No target",
+      "actual": "—",
+      "status": "na",
+      "note": ""
+     },
+     {
+      "k": "Policy rate vs neutral",
+      "target": "No official figure",
+      "actual": "3.25%",
+      "status": "na",
+      "note": "Highest since Nov 2024; called 'preemptive'."
+     }
+    ]
+   }
+  },
+  {
+   "id": "em",
+   "name": "Emerging Markets",
+   "short": "EM",
+   "verdict": "Third monthly decline",
+   "tone": "down",
+   "answer": "Emerging markets fell for a third straight month in November, their longest losing streak since late 2024. The MSCI EM index is now over 40% technology, so it is dominated by North Asian chipmakers (TSMC, Samsung, SK hynix) and suffered in the AI sell-off. Foreigners sold a record NT$1.09tn (~$33bn) of Taiwanese stocks in November. The month was very uneven: India surged 13% while Korea and Taiwan fell sharply. A strong dollar and high US rates are the main headwinds; the oil price fall helps importers.",
+   "headline": {
+    "label": "MSCI EM",
+    "level": "1,524.02",
+    "m1": null,
+    "ytd": null
+   },
+   "indices": [
+    {
+     "name": "MSCI Emerging Markets",
+     "level": "1,524.02",
+     "m1": null,
+     "ytd": null,
+     "what": "About 1,200 large/mid caps across 24 EM countries (USD).",
+     "read": "China, Taiwan, India and Korea are about 70% of the index; tech >40%. Treat it as 'Asian tech + India', not a broad EM economy gauge."
+    }
+   ],
+   "drivers": [
+    "AI sell-off in Taiwan and Korea; record foreign outflows from Taiwan.",
+    "Dollar strength and Fed hike expectations raise the cost of capital for EM.",
+    "Country splits: India best month since 2020; Indonesia hit by an MSCI downgrade warning (Oct); Brazil sold off on politics.",
+    "Late-month rebound: MSCI EM +3.6% on 30 Nov led by TSMC and SK hynix."
+   ],
+   "macro": {
+    "gdp": {
+     "value": "Mixed",
+     "sub": "No single figure",
+     "trend": "flat",
+     "note": "Use the country tabs: India 7.9%, China 4.5%, Korea 3.4% y/y."
+    },
+    "cpi": {
+     "value": "Mixed",
+     "sub": "Energy importers squeezed",
+     "trend": "flat",
+     "note": "India 6.1% (above band), China 0.7%, Korea 2.8%."
+    },
+    "unemp": {
+     "value": "—",
+     "sub": "Country-specific",
+     "trend": "flat",
+     "note": "Not meaningful as an aggregate."
+    }
+   },
+   "policy": {
+    "bank": "Various (+ the Fed)",
+    "rate": "—",
+    "rateName": "Country policy rates",
+    "last": "Most Asian EM central banks hiking (India, Korea); China easing bias",
+    "next": "Fed 9 Dec matters most",
+    "stance": "mixed",
+    "summary": "For EM the Fed and the dollar often matter more than local central banks: higher US rates pull capital out of EM and weaken EM currencies.",
+    "uk": "—"
+   },
+   "cycle": {
+    "phase": "Mixed",
+    "pos": 0.5,
+    "why": "EM is not one economy: India and Korea are in expansion, China is slowing. The index is dominated by the global tech cycle."
+   },
+   "sectors": [
+    {
+     "name": "Taiwan tech (TSMC)",
+     "status": "under",
+     "move": "record NT$1.09tn foreign selling",
+     "news": "AI sell-off; rebounded with TSMC on 30 Nov."
+    },
+    {
+     "name": "India",
+     "status": "out",
+     "move": "Nifty +13.4%",
+     "news": "Record inflows from the rotation out of AI-heavy Asia."
+    },
+    {
+     "name": "Korea memory chips",
+     "status": "under",
+     "move": "Nov",
+     "news": "Foreign selling, then a stabilisation-fund rally."
+    },
+    {
+     "name": "Commodity exporters",
+     "status": "inline",
+     "move": "—",
+     "news": "The oil price fall hurts Gulf/LatAm producers but helps importers."
+    }
+   ],
+   "structure": [
+    "Diverse: commodities (Brazil, Gulf, South Africa), manufacturing and tech (Taiwan, Korea, China), domestic growth (India, Indonesia).",
+    "Higher growth but higher risk: currency, politics, capital flows.",
+    "Highly sensitive to the US dollar and US rates.",
+    "Index concentration: the top holdings are about a third of the weight."
+   ],
+   "watch": [
+    "US dollar (DXY)",
+    "Fed path",
+    "Foreign capital flows",
+    "China stimulus; oil"
+   ],
+   "sources": [
+    {
+     "t": "MSCI EM historical data (Investing.com)",
+     "u": "https://www.investing.com/indices/msci-emerging-markets-historical-data"
+    },
+    {
+     "t": "EM third monthly decline (Tyrian Trade)",
+     "u": "https://tyriantrade.com/social/home/post/9e3bcc97-3df5-4f00-ba4a-a42641dc3a5e"
+    },
+    {
+     "t": "EM stocks climb at end of bruising month (Bloomberg)",
+     "u": "https://www.bloomberg.com/news/articles/2026-11-30/emerging-stocks-extend-gains-on-tech-rebound-rupee-outperforms"
+    },
+    {
+     "t": "UBS Pulse on EM",
+     "u": "https://www.ubs.com/fi/en/assetmanagement/insights/thematic-viewpoints/apac-and-emerging/articles/pulse-on-em-nov.html"
+    }
+   ],
+   "bond": {
+    "name": "10Y yields",
+    "y": "—",
+    "chg": "—",
+    "note": "Country-specific; for EM the US 10Y Treasury (4.93%) is the key external driver."
+   },
+   "targets": {
+    "mandate": "Varies by country. Most EM central banks target inflation (often with a band).",
+    "rows": [
+     {
+      "k": "Inflation",
+      "target": "Country-specific",
+      "actual": "India 6.1% · China 0.7% · Korea 2.8%",
+      "status": "na",
+      "note": "See the country pages."
+     }
+    ]
+   }
+  }
+ ]
+}

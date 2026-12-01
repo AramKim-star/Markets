@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Markets Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: left rail (Overview · 8 regions · Playbook). Each region page reads top-down:
+   answer card → performance → macro → policy → cycle → sectors → structure → sources. */
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#16202b; --ink-2:#4b5866; --ink-3:#7c8793;
+  --line:#e3e1da; --rail:#14202c; --rail-ink:#b9c5d0; --rail-on:#ffffff;
+  --accent:#0f6f73; --accent-soft:#e2f1f0;
+  --up:#1f7a4a; --up-soft:#e3f3ea; --down:#b4372f; --down-soft:#fbe8e6; --flat:#6b7480; --flat-soft:#eef0f2;
+  --warn:#9a6a00; --warn-soft:#fbf1d9;
+  --p-rec:#e6f2ea; --p-exp:#e4eef8; --p-slow:#fbf0e1; --p-con:#f8e5e5;
+  --f-head:"Source Serif 4",Georgia,serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f151b; --panel:#161f28; --ink:#e6ecf1; --ink-2:#a6b2bd; --ink-3:#7b8894;
+  --line:#26323d; --rail:#0a1016; --rail-ink:#93a2b0; --rail-on:#fff;
+  --accent:#4fb7b4; --accent-soft:#163334;
+  --up:#5cc58d; --up-soft:#15301f; --down:#f0837a; --down-soft:#3a1d1b; --flat:#9aa4ae; --flat-soft:#222c35;
+  --warn:#e6b450; --warn-soft:#33290f;
+  --p-rec:#17291e; --p-exp:#172433; --p-slow:#302516; --p-con:#321c1c; color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#0f151b; --panel:#161f28; --ink:#e6ecf1; --ink-2:#a6b2bd; --ink-3:#7b8894;
+  --line:#26323d; --rail:#0a1016; --rail-ink:#93a2b0; --rail-on:#fff;
+  --accent:#4fb7b4; --accent-soft:#163334;
+  --up:#5cc58d; --up-soft:#15301f; --down:#f0837a; --down-soft:#3a1d1b; --flat:#9aa4ae; --flat-soft:#222c35;
+  --warn:#e6b450; --warn-soft:#33290f;
+  --p-rec:#17291e; --p-exp:#172433; --p-slow:#302516; --p-con:#321c1c; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+.rail{background:var(--rail);color:var(--rail-ink);position:sticky;top:0;height:100vh;padding:22px 14px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.brand{font:700 19px/1.2 var(--f-head);color:var(--rail-on);padding:0 10px}
+.brand small{display:block;font:500 11px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--rail-ink);margin-top:6px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .grp{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6;padding:12px 10px 4px}
+.nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;color:var(--rail-ink);text-decoration:none;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.06);color:var(--rail-on)}
+.nav a[aria-current="page"]{background:rgba(255,255,255,.11);color:var(--rail-on);box-shadow:inset 3px 0 0 var(--accent)}
+.nav a .m{font:500 11.5px var(--f-mono)}
+.nav a .m.up{color:#6fd39b}.nav a .m.down{color:#f39a92}.nav a .m.flat{color:var(--rail-ink)}
+.rail .foot{margin-top:auto;font-size:12px;line-height:1.5;padding:0 10px;opacity:.85}
+main{padding:30px 36px 60px;min-width:0}
+.page{max-width:1140px;display:flex;flex-direction:column;gap:22px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.ph h1{font:700 32px/1.15 var(--f-head);margin:0;text-wrap:balance}
+.ph p{margin:6px 0 0;color:var(--ink-2);max-width:70ch}
+.chip{font:500 12px var(--f-mono);color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-width:0}
+.card h2{font:700 19px/1.25 var(--f-head);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card h2 .n{font:500 11px var(--f-mono);color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:2px 6px}
+.card .cap{color:var(--ink-2);font-size:13.5px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+/* answer */
+.answer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;border-left:4px solid var(--accent)}
+.answer .lab{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.answer p.say{font-size:16.5px;line-height:1.7;margin:0}
+.verdict{display:inline-block;font:600 13px var(--f-body);padding:4px 11px;border-radius:999px;text-transform:none;letter-spacing:0}
+.verdict.up{background:var(--up-soft);color:var(--up)}.verdict.down{background:var(--down-soft);color:var(--down)}.verdict.flat{background:var(--flat-soft);color:var(--ink-2)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.tile{border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:var(--bg)}
+.tile .k{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tile .v{font:600 21px/1.25 var(--f-body);font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .s{font-size:12px;color:var(--ink-2)}
+.pct.up{color:var(--up)}.pct.down{color:var(--down)}.pct.flat{color:var(--flat)}
+/* tables */
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th.num,td.num{text-align:right}
+td.num{font-family:var(--f-mono);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .nm{font-weight:600}
+td .sub{color:var(--ink-2);font-size:13px;margin-top:2px}
+td .rd{color:var(--ink-3);font-size:12.5px;margin-top:4px}
+ul.dr{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+ul.dr li::marker{color:var(--accent)}
+.sh{font:600 13px var(--f-body);color:var(--ink-2);margin:18px 0 8px}
+/* macro */
+.macro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mbox{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.mbox .k{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between}
+.mbox .v{font:600 28px/1.2 var(--f-body);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.mbox .s{font-size:12.5px;color:var(--ink-2)}
+.mbox p{font-size:13.5px;color:var(--ink-2);margin:10px 0 0;line-height:1.55}
+.arrow{font:600 12px var(--f-mono)}
+.arrow.up{color:var(--warn)}.arrow.down{color:var(--accent)}.arrow.flat{color:var(--ink-3)}
+/* policy */
+.pol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.rate{font:700 40px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.stance{display:inline-block;font:600 12px var(--f-body);padding:3px 10px;border-radius:999px;margin-top:8px}
+.stance.tightening{background:var(--down-soft);color:var(--down)}
+.stance.easing,.stance.easing.bias{background:var(--up-soft);color:var(--up)}
+.stance.neutral,.stance.tightening.bias{background:var(--flat-soft);color:var(--ink-2)}
+.stance.mixed{background:var(--flat-soft);color:var(--ink-2)}
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+dl.kv dt{color:var(--ink-3);font:500 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding-top:3px}
+dl.kv dd{margin:0}
+.ukeq{margin-top:12px;font-size:12.5px;color:var(--ink-2);background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:8px 10px}
+.ukeq b{color:var(--ink)}
+/* status pills */
+.st{display:inline-block;font:600 11.5px var(--f-body);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.out{background:var(--up-soft);color:var(--up)}.st.under{background:var(--down-soft);color:var(--down)}.st.inline{background:var(--flat-soft);color:var(--ink-2)}
+/* cycle */
+.cyc svg{width:100%;height:auto;display:block}
+.cyc text{font-family:var(--f-body)}
+.phase-tag{display:inline-block;font:600 13px var(--f-body);padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.benefit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.benefit span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
+/* overview */
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 16px;transition:border-color .15s,transform .15s}
+.rcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+.rcard .t{font:700 17px var(--f-head)}
+.rcard .ix{font-size:12.5px;color:var(--ink-3)}
+.rcard .nums{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 13px var(--f-mono)}
+.rcard .nums span small{display:block;font:500 10px var(--f-mono);color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.rcard .ph2{font-size:12.5px;color:var(--ink-2)}
+.theme{font-size:16px;line-height:1.7}
+.gauge{display:grid;grid-template-columns:repeat(3,1fr);border-radius:8px;overflow:hidden;margin:8px 0 10px;text-align:center;font-weight:600;font-size:14px}.gauge small{font-weight:400;color:var(--ink-2)}.gz{padding:12px 8px}.gz.acc{background:var(--up-soft);color:var(--up)}.gz.neu{background:var(--flat-soft)}.gz.res{background:var(--down-soft);color:var(--down)}
+.gl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+.src{font-size:13px;columns:2;column-gap:28px;margin:0;padding-left:18px}
+.src li{break-inside:avoid;margin-bottom:4px}
+.note{font-size:12.5px;color:var(--ink-3)}
+/* playbook */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fbox{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.fbox h3{font:700 16px var(--f-head);margin:0 0 6px}
+.fbox .ar{font:500 12px var(--f-mono);color:var(--ink-3);margin:6px 0}
+.fbox ol{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.chain .b{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
+.chain .b.hl{border-color:var(--accent);background:var(--accent-soft)}
+.chain .x{color:var(--ink-3);font-family:var(--f-mono)}
+@media (max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.answer{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}
+@media (max-width:820px){.grid2,.pol,.macro{grid-template-columns:1fr}.src{columns:1}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:10px;overflow-x:auto}
+  .brand small,.rail .foot,.nav .grp{display:none}
+  .brand{font-size:15px;white-space:nowrap;padding:0}
+  .nav{flex-direction:row}
+  .nav a{white-space:nowrap;padding:6px 10px}
+  .nav a .m{display:none}
+  .nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent)}
+  main{padding:18px 14px 48px}
+  .ph h1{font-size:25px}
+  .rgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){.page{animation:fi .22s ease-out}@keyframes fi{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">Global Markets Monitor<small id="asof"></small></div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="foot">Daily briefing compiled from public sources. Check the linked source before quoting a number.</div>
+  </aside>
+  <main id="main"><div class="card">Loading…</div></main>
+</div>
+
+
+<script>
+let D = null; // loaded from data/markets.json (updated daily)
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cls = v => v == null ? 'flat' : v > 0.05 ? 'up' : v < -0.05 ? 'down' : 'flat';
+const pct = v => v == null ? '<span class="pct flat">—</span>' : `<span class="pct ${cls(v)}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%</span>`;
+const ST = {out:'Outperforming', under:'Underperforming', inline:'In line'};
+const TS = {above:['Above target','under'], below:['Below target','out'], on:['On / near target','inline'], na:['No target','inline']};
+const INTERP = {
+  'Inflation|above':'Prices are rising faster than the central bank wants. Expect rates to stay high or go higher. Bad for bonds, and usually a headwind for growth stocks.',
+  'Inflation|below':'Prices are rising too slowly (risk of deflation). There is room to cut rates or stimulate, which is supportive for stocks and bonds.',
+  'Inflation|on':'Inflation is where it should be, so the central bank can focus on growth and jobs.',
+  'Unemployment|on':'At the estimated "natural" rate: full employment. Little slack, so wages may push up inflation.',
+  'Unemployment|below':'Fewer people out of work than targeted: a strong jobs market. Good for consumers, but it can add to wage inflation.',
+  'Unemployment|above':'More slack than targeted: weak jobs market. It argues for rate cuts.',
+  'Unemployment|na':'No numeric target. Judge it by direction: falling = tightening labour market (inflationary); rising = slack.',
+  'Policy rate vs neutral|above':'Restrictive: rates are high enough to slow borrowing and spending in order to bring inflation down. A headwind for stocks, property and growth; savers and cash earn more.',
+  'Policy rate vs neutral|on':'Roughly neutral: policy is neither pushing the economy forward nor holding it back.',
+  'Policy rate vs neutral|below':'Accommodative (stimulative): rates are still low enough to encourage borrowing and spending. Expect further hikes if inflation is at or above target.',
+  'Policy rate vs neutral|na':'No published neutral rate. Compare the policy rate with inflation instead (the real rate).',
+  'GDP growth|above':'Growing faster than its sustainable trend: overheating risk, which keeps central banks hawkish.',
+  'GDP growth|on':'Growing at about the target/trend pace.',
+  'GDP growth|below':'Growing slower than target/trend: spare capacity, so stimulus is more likely.'
+};
+const interp = x => INTERP[x.k+'|'+x.status] || '';
+const tpill = (s, k='') => { let l = TS[s][0]; if(k.startsWith('Policy')) l = s==='na' ? 'No published neutral' : l.replace('target','neutral'); else if(k.startsWith('GDP')) l = l.replace('target','trend/target'); return `<span class="st ${TS[s][1]}">${l}</span>`; };
+const ARW = {up:'▲ rising', down:'▼ falling', flat:'■ steady'};
+const STANCE = {
+  'tightening':'Raising rates (or signalling more hikes) to cool inflation. Borrowing gets more expensive, which is usually a headwind for stocks and bonds.',
+  'easing':'Cutting rates or adding liquidity to support growth. Borrowing gets cheaper, which is usually a tailwind for stocks.',
+  'easing bias':'Not cutting right now, but the next move is more likely a cut than a hike. The central bank is leaning toward easing.',
+  'tightening bias':'On hold, but the next move is more likely a hike.',
+  'neutral':'On hold with no lean either way; the next move could be up or down.',
+  'mixed':'An aggregate of many countries moving in different directions, so no single stance.'
+};
+const stanceKey = () => `<dl class="kv">${Object.entries(STANCE).map(([k,v])=>`<dt><span class="stance ${k}" style="margin:0">${k}</span></dt><dd>${v}</dd>`).join('')}</dl>`;
+
+const PHASES = [
+  {k:'Recovery', from:0, to:.25, color:'var(--p-rec)', chars:'Growth picking up from a low; rates still low; earnings rebounding.', sectors:['Financials','Industrials','Consumer discretionary','Small caps'], cb:'Rates held low / last cuts; QE may continue.'},
+  {k:'Expansion', from:.25, to:.5, color:'var(--p-exp)', chars:'Strong demand and earnings; unemployment falling; inflation starts to rise.', sectors:['Technology','Industrials','Consumer discretionary','Materials'], cb:'Starts raising rates to stop overheating.'},
+  {k:'Slowdown', from:.5, to:.75, color:'var(--p-slow)', chars:'Growth past its peak; margins squeezed; inflation often still high.', sectors:['Health care','Consumer staples','Utilities','Energy (if inflation)'], cb:'Peak rates; pauses, then the first cuts once inflation turns.'},
+  {k:'Contraction', from:.75, to:1, color:'var(--p-con)', chars:'Output falling, unemployment rising, earnings down.', sectors:['Defensives','High-quality bonds','Cash'], cb:'Cuts rates aggressively; QE / liquidity support.'}
+];
+const phaseOf = p => PHASES.find(x => p >= x.from && p < x.to) || PHASES[3];
+
+function cycleSVG(points, opts = {}){
+  const W = 760, H = opts.h || 250, L = 20, R = 20, T = 22, B = 46;
+  const iw = W - L - R, ih = H - T - B;
+  const X = p => L + p * iw, Y = p => T + ih/2 + Math.cos(2*Math.PI*p) * (ih/2 - 8);
+  let path = ''; for (let i = 0; i <= 200; i++){ const p = i/200; path += (i ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(p).toFixed(1); }
+  const bands = PHASES.map(ph => `<rect x="${X(ph.from)}" y="${T}" width="${X(ph.to)-X(ph.from)}" height="${ih}" fill="${ph.color}"/>
+    <text x="${(X(ph.from)+X(ph.to))/2}" y="${H-18}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink-2)">${ph.k}</text>`).join('');
+  const dots = points.map((pt, i) => {
+    const x = X(pt.pos), y = Y(pt.pos), up = (i % 2 === 0);
+    const ly = up ? y - 16 : y + 24;
+    return `<g><circle cx="${x}" cy="${y}" r="${pt.main ? 8 : 6}" fill="${pt.main ? 'var(--accent)' : 'var(--ink)'}" stroke="var(--panel)" stroke-width="2.5"/>
+      <text x="${x}" y="${ly}" text-anchor="middle" font-size="${pt.main ? 14 : 12.5}" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--panel)" stroke-width="4">${esc(pt.label)}</text></g>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Economic cycle diagram">
+    ${bands}
+    <line x1="${L}" x2="${W-R}" y1="${T+ih/2}" y2="${T+ih/2}" stroke="var(--ink-3)" stroke-dasharray="5 6" stroke-width="1"/>
+    <text x="${W-R-4}" y="${T+ih/2-6}" text-anchor="end" font-size="11" fill="var(--ink-3)">trend growth</text>
+    <path d="${path}" fill="none" stroke="var(--ink-2)" stroke-width="3" stroke-linecap="round"/>
+    ${dots}</svg>`;
+}
+
+function nav(cur){
+  const items = D.regions.map(r => `<a href="#${r.id}" ${cur===r.id?'aria-current="page"':''}>${esc(r.short)} <span class="m ${cls(r.headline.m1)}">${r.headline.m1==null?'':(r.headline.m1>0?'+':'−')+Math.abs(r.headline.m1).toFixed(1)+'%'}</span></a>`).join('');
+  $('#nav').innerHTML = `<a href="#overview" ${cur==='overview'?'aria-current="page"':''}>Overview</a>
+    <div class="grp">Regions · ${esc(D.periodLabel)} %</div>${items}
+    <div class="grp">Learn</div><a href="#targets" ${cur==='targets'?'aria-current="page"':''}>Targets vs actual</a><a href="#playbook" ${cur==='playbook'?'aria-current="page"':''}>Playbook &amp; glossary</a>`;
+}
+
+function overview(){
+  const cards = D.regions.map(r => `<a class="rcard" href="#${r.id}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="t">${esc(r.short)}</span><span class="verdict ${r.tone}" style="font-size:11.5px;padding:2px 8px">${esc(r.verdict)}</span></div>
+      <div class="ix">${esc(r.headline.label)} · ${esc(r.headline.level)}</div>
+      <div class="nums"><span><small>${esc(D.periodLabel)}</small>${pct(r.headline.m1)}</span><span><small>YTD</small>${pct(r.headline.ytd)}</span><span><small>Rate</small>${esc(r.policy.rate)}</span><span><small>10Y</small>${esc(r.bond.y)}</span></div>
+      <div class="ph2">Cycle: <b>${esc(r.cycle.phase)}</b> · CPI ${esc(r.macro.cpi.value)}</div></a>`).join('');
+  const rows = D.regions.map(r => `<tr><td><a href="#${r.id}" class="nm">${esc(r.name)}</a></td>
+      <td class="num">${pct(r.headline.m1)}</td><td class="num">${pct(r.headline.ytd)}</td>
+      <td class="num">${esc(r.macro.gdp.value)}</td><td class="num">${esc(r.macro.cpi.value)}</td><td class="num">${esc(r.macro.unemp.value)}</td>
+      <td class="num">${esc(r.policy.rate)}</td><td class="num">${esc(r.bond.y)}</td><td><span class="stance ${r.policy.stance}" style="margin:0">${esc(r.policy.stance)}</span></td><td>${esc(r.cycle.phase)}</td></tr>`).join('');
+  const pts = D.regions.map(r => ({pos:r.cycle.pos, label:r.short}));
+  return `<div class="page">
+    <div class="ph"><div><h1>How are markets doing?</h1><p>Pick a region for a ready-to-say answer, the numbers behind it, and the sectors to talk about.</p></div><span class="chip">As of ${esc(D.asof)}</span></div>
+    <div class="card"><h2>The big picture</h2><p class="theme" style="margin:6px 0 0">${esc(D.theme)}</p></div>
+    <div class="rgrid">${cards}</div>
+    <div class="card"><h2>Where each region sits in the cycle</h2><p class="cap">Our assessment from growth, inflation, jobs and policy direction. Not a forecast.</p><div class="cyc">${cycleSVG(pts,{h:270})}</div></div>
+    <div class="card"><h2>Side by side</h2><p class="cap">Headline index for each region; macro = latest official release (see each region for dates).</p>
+      <div class="tbl"><table><thead><tr><th>Region</th><th class="num">${esc(D.periodLabel)}</th><th class="num">YTD</th><th class="num">GDP</th><th class="num">CPI</th><th class="num">Unemp.</th><th class="num">Policy rate</th><th class="num">10Y yield</th><th>Stance</th><th>Cycle</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="note" style="margin-top:10px">${esc(D.asofNote)} GDP bases differ: US is annualised q/q, UK/EU/Korea q/q, China/India y/y.</p>
+      <div class="sh">What the stance labels mean</div>${stanceKey()}</div>
+  </div>`;
+}
+
+function region(r){
+  const ph = phaseOf(r.cycle.pos);
+  const idx = r.indices.map(i => `<tr><td><div class="nm">${esc(i.name)}</div><div class="sub">${esc(i.what)}</div><div class="rd">How to read it: ${esc(i.read)}</div></td>
+     <td class="num">${esc(i.level)}</td><td class="num">${pct(i.m1)}</td><td class="num">${pct(i.ytd)}</td></tr>`).join('');
+  const mb = (k, m) => `<div class="mbox"><div class="k"><span>${k}</span><span class="arrow ${m.trend}">${ARW[m.trend]||''}</span></div>
+     <div class="v">${esc(m.value)}</div><div class="s">${esc(m.sub)}</div><p>${esc(m.note)}</p></div>`;
+  const sec = r.sectors.map(s => `<tr><td style="width:30%"><div class="nm">${esc(s.name)}</div></td><td style="width:1%"><span class="st ${s.status}">${ST[s.status]}</span></td><td class="num" style="width:1%">${esc(s.move)}</td><td>${esc(s.news)}</td></tr>`).join('');
+  const others = D.regions.filter(o => o.id !== r.id).map(o => ({pos:o.cycle.pos, label:o.short}));
+  return `<div class="page">
+    <div class="ph"><div><h1>${esc(r.name)}</h1><p>How is the ${esc(r.short)} market doing? Start with the answer, then use the sections below to back it up.</p></div><span class="chip">As of ${esc(D.asof)}</span></div>
+
+    <section class="card answer">
+      <div><div class="lab">The 30-second answer <span class="verdict ${r.tone}">${esc(r.verdict)}</span></div><p class="say">${esc(r.answer)}</p></div>
+      <div class="tiles">
+        <div class="tile"><div class="k">${esc(r.headline.label)}</div><div class="v">${esc(r.headline.level)}</div><div class="s">close</div></div>
+        <div class="tile"><div class="k">${esc(D.periodLabel)} / YTD</div><div class="v">${pct(r.headline.m1)}</div><div class="s">YTD ${pct(r.headline.ytd)}</div></div>
+        <div class="tile"><div class="k">Policy rate</div><div class="v">${esc(r.policy.rate)}</div><div class="s">${esc(r.policy.stance)}</div></div>
+        <div class="tile"><div class="k">${esc(r.bond.name)}</div><div class="v">${esc(r.bond.y)}</div><div class="s">${esc(r.bond.chg)}</div></div>
+        <div class="tile" style="grid-column:1/-1"><div class="k">Cycle phase</div><div class="v" style="font-size:18px">${esc(r.cycle.phase)}</div><div class="s">CPI ${esc(r.macro.cpi.value)} · GDP ${esc(r.macro.gdp.value)}</div></div>
+      </div>
+    </section>
+
+    <section class="card"><h2><span class="n">01</span>Market performance</h2><p class="cap">The main indices, what each one represents, and how to interpret it.</p>
+      <div class="tbl"><table><thead><tr><th>Index</th><th class="num">Level</th><th class="num">${esc(D.periodLabel)}</th><th class="num">YTD</th></tr></thead><tbody>${idx}</tbody></table></div>
+      <div class="sh">Why it moved</div><ul class="dr">${r.drivers.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></section>
+
+    <section class="card"><h2><span class="n">02</span>Macroeconomics: is the economy healthy?</h2><p class="cap">Growth, inflation and jobs. The arrow shows the direction of the latest change.</p>
+      <div class="macro">${mb('GDP growth', r.macro.gdp)}${mb('CPI inflation', r.macro.cpi)}${mb('Unemployment', r.macro.unemp)}</div></section>
+
+    <section class="card"><h2><span class="n">03</span>Targets vs actual</h2><p class="cap">${esc(r.targets.mandate)}</p>
+      <div class="tbl"><table><thead><tr><th>Measure</th><th>Target / benchmark</th><th>Actual</th><th>Status</th><th>Interpretation</th></tr></thead><tbody>
+      ${r.targets.rows.map(x=>`<tr><td class="nm">${esc(x.k)}</td><td>${esc(x.target)}</td><td><b>${esc(x.actual)}</b></td><td>${tpill(x.status,x.k)}</td><td><div>${interp(x)}</div>${x.note?`<div class="rd">${esc(r.short)} now: ${esc(x.note)}</div>`:''}</td></tr>`).join('')}
+      </tbody></table></div><p class="note" style="margin-top:8px">For a policy rate, "above target" means above the estimated neutral rate, i.e. restrictive. For unemployment, below target is good.</p></section>
+
+    <section class="card"><h2><span class="n">04</span>Monetary policy &amp; bond yields: the cost of capital</h2>
+      <div class="pol" style="margin-top:12px">
+        <div><div class="note">${esc(r.policy.bank)} · ${esc(r.policy.rateName)}</div><div class="rate">${esc(r.policy.rate)}</div><span class="stance ${r.policy.stance}">${esc(r.policy.stance)}</span>
+          <p class="note" style="margin:6px 0 0">${STANCE[r.policy.stance]||''}</p>
+          <div class="ukeq"><b>UK lens:</b> ${esc(r.policy.uk)}</div></div>
+        <div><dl class="kv"><dt>Last move</dt><dd>${esc(r.policy.last)}</dd><dt>Next</dt><dd>${esc(r.policy.next)}</dd><dt>Read</dt><dd>${esc(r.policy.summary)}</dd><dt>${esc(r.bond.name)}</dt><dd><b>${esc(r.bond.y)}</b> (${esc(r.bond.chg)}). ${esc(r.bond.note)}</dd></dl>
+          <p class="note" style="margin:12px 0 0">How central banks generally respond to recessions and booms: see the <a href="#playbook">Playbook</a>.</p></div>
+      </div></section>
+
+    <section class="card"><h2><span class="n">05</span>Economic cycle</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px"><span class="phase-tag">${esc(r.short)}: ${esc(r.cycle.phase)}</span><span class="note">Teal dot = ${esc(r.short)}; dark dots = other regions</span></div>
+      <p style="margin:6px 0 12px;color:var(--ink-2)">${esc(r.cycle.why)}</p>
+      <div class="cyc">${cycleSVG([{pos:r.cycle.pos,label:r.short,main:true}, ...others])}</div>
+      <div class="sh">Sectors that tend to benefit in the ${esc(ph.k.toLowerCase())} phase</div>
+      <div class="benefit">${ph.sectors.map(s=>`<span>${esc(s)}</span>`).join('')}</div></section>
+
+    <section class="card"><h2><span class="n">06</span>Sectors: news and status</h2><p class="cap">Status = performance versus the region's main index over the latest month, unless the move column says YTD.</p>
+      <div class="tbl"><table><thead><tr><th>Sector</th><th>Status</th><th class="num">Move</th><th>What's happening</th></tr></thead><tbody>${sec}</tbody></table></div></section>
+
+    <div class="grid2">
+      <section class="card"><h2><span class="n">07</span>Structural characteristics</h2><ul class="dr" style="margin-top:10px">${r.structure.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>
+      <section class="card"><h2>Things to monitor</h2><ul class="dr" style="margin-top:10px">${r.watch.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section>
+    </div>
+
+    <section class="card"><h2>Sources</h2><ol class="src">${r.sources.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ol>
+      <p class="note" style="margin-top:10px">${esc(D.asofNote)} Cycle phase and sector status are editorial assessments.</p></section>
+  </div>`;
+}
+
+function targets(){
+  const find = (r,k) => r.targets.rows.find(x => x.k === k);
+  const cell = x => x ? `<div><b>${esc(x.actual)}</b> vs ${esc(x.target)}</div><div style="margin:4px 0">${tpill(x.status,x.k)}</div><div class="rd">${esc(x.note)}</div>` : '<span class="note">—</span>';
+  const rows = D.regions.map(r => `<tr><td><a class="nm" href="#${r.id}">${esc(r.name)}</a><div class="sub">${esc(r.policy.bank)}</div></td>
+    <td>${cell(find(r,'Inflation'))}</td><td>${cell(find(r,'Unemployment'))}</td><td>${cell(find(r,'Policy rate vs neutral'))}</td><td>${cell(find(r,'GDP growth'))}</td></tr>`).join('');
+  const mand = D.regions.filter(r=>r.id!=='em').map(r=>`<tr><td class="nm">${esc(r.policy.bank)}</td><td>${esc(r.targets.mandate)}</td></tr>`).join('');
+  return `<div class="page">
+    <div class="ph"><div><h1>Targets vs actual</h1><p>Where inflation, jobs, growth and interest rates <i>should</i> be, according to each central bank or government, and where they are now.</p></div><span class="chip">As of ${esc(D.asof)}</span></div>
+    <section class="card"><h2>Scorecard</h2><p class="cap">Inflation targets are official. Most central banks have no unemployment target; where one exists it is shown. "Neutral" = the rate that neither stimulates nor slows the economy, which is an estimate and not observable.</p>
+      <div class="tbl"><table><thead><tr><th>Region</th><th>Inflation</th><th>Unemployment</th><th>Policy rate vs neutral</th><th>GDP growth</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+    <section class="card"><h2>How to interpret each result</h2><p class="cap">The same rules apply to every region.</p>
+      <div class="gauge"><div class="gz acc">Accommodative<br><small>rate below neutral</small></div><div class="gz neu">Neutral<br><small>≈ neutral rate</small></div><div class="gz res">Restrictive<br><small>rate above neutral</small></div></div>
+      <div class="gl">${D.regions.filter(r=>r.id!=='em').map(r=>{const x=find(r,'Policy rate vs neutral');return `<span><b>${esc(r.short)}</b> ${esc(r.policy.rate)} · ${x?(x.status==='na'?'no published neutral':TS[x.status][0].replace('target','neutral')):''}</span>`}).join('')}</div>
+      <div class="tbl" style="margin-top:14px"><table><thead><tr><th>Measure</th><th>Result</th><th>What it means</th></tr></thead><tbody>
+      ${Object.entries(INTERP).filter(([k])=>!k.endsWith('|na')).map(([k,v])=>{const [m,s]=k.split('|');return `<tr><td class="nm">${m}</td><td>${tpill(s,m)}</td><td>${v}</td></tr>`}).join('')}
+      </tbody></table></div></section>
+
+    <section class="card"><h2>Mandates in one line</h2><div class="tbl"><table><tbody>${mand}</tbody></table></div></section>
+    <section class="card"><h2>How to read it</h2><ul class="dr">
+      <li><b>Inflation above target + rate above neutral</b> = the central bank is actively squeezing demand (US, UK now).</li>
+      <li><b>Inflation above target + rate at or below neutral</b> = more hikes likely (euro area, Japan, India).</li>
+      <li><b>Inflation below target</b> = room to cut or stimulate (China).</li>
+      <li><b>Real policy rate</b> = policy rate − inflation. Negative real rates are still stimulative even after hikes.</li></ul></section>
+  </div>`;
+}
+
+function playbook(){
+  const rows = PHASES.map(p => `<tr><td><span class="nm">${p.k}</span></td><td>${p.chars}</td><td>${p.sectors.join(', ')}</td><td>${p.cb}</td></tr>`).join('');
+  const gl = [
+    ['Fed funds rate (FOMC)','Bank Rate (MPC)','The policy rate the central bank sets.'],
+    ['Fed Chair (Kevin Warsh)','Governor of the BoE (Andrew Bailey)','Head of the central bank.'],
+    ['Treasuries (10Y Treasury yield)','Gilts (10Y gilt yield)','Government bonds; the "risk-free" rate.'],
+    ['CPI (BLS) · Core PCE (BEA)','CPI (ONS) · CPIH','Inflation measures. The Fed targets PCE; the BoE targets CPI.'],
+    ['Nonfarm payrolls (BLS)','ONS Labour Force Survey · HMRC PAYE RTI','Monthly jobs data.'],
+    ['GDP, annualised q/q','GDP, q/q (not annualised)','US 4% annualised ≈ UK 1% q/q.'],
+    ['S&P 500 / Russell 2000','FTSE All-Share (or 350) / FTSE 250','Broad market / domestic small- and mid-caps.'],
+    ['Quantitative tightening (QT)','QT, via active gilt sales (APF)','Shrinking the central bank balance sheet.'],
+    ['SEC','FCA','Securities regulator.']
+  ].map(g=>`<tr><td>${g[0]}</td><td><b>${g[1]}</b></td><td class="sub">${g[2]}</td></tr>`).join('');
+  return `<div class="page">
+    <div class="ph"><div><h1>Playbook &amp; glossary</h1><p>The frameworks behind each region page. Use them to explain <i>why</i>, not just <i>what</i>.</p></div></div>
+
+    <section class="card"><h2>The economic cycle and who benefits</h2><p class="cap">General tendencies, not rules. Markets usually move ahead of the economy and price in the next phase early.</p>
+      <div class="cyc">${cycleSVG([])}</div>
+      <div class="tbl" style="margin-top:12px"><table><thead><tr><th>Phase</th><th>Characteristics</th><th>Sectors that may benefit</th><th>Typical central-bank response</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+
+    <section class="card"><h2>How central banks respond</h2><p class="cap">Inflation target is 2% almost everywhere. The tool is the policy rate (plus the balance sheet).</p>
+      <div class="flow">
+        <div class="fbox"><h3>Recession / slowdown</h3><div class="ar">growth ↓ · unemployment ↑ · inflation ↓</div><ol><li>Cut the policy rate</li><li>Forward guidance: "rates stay low"</li><li>QE: buy bonds to push long yields down</li><li>Emergency liquidity for banks</li></ol></div>
+        <div class="fbox"><h3>Boom / overheating</h3><div class="ar">growth ↑ · unemployment ↓ · inflation ↑</div><ol><li>Raise the policy rate</li><li>QT: let bonds roll off or sell them</li><li>Hawkish guidance to anchor expectations</li></ol></div>
+        <div class="fbox" style="border-color:var(--warn)"><h3>Supply shock (2026)</h3><div class="ar">growth ↓ · inflation ↑ (energy)</div><ol><li>The dilemma: hiking hurts growth, waiting risks inflation spiralling</li><li>Banks "look through" first-round effects</li><li>They hike if second-round effects (wages, core prices) appear. This is why the Fed, BoE, ECB, BoJ, RBI and BoK are tightening now.</li></ol></div>
+      </div></section>
+
+    <section class="card"><h2>Policy stance: what the labels mean</h2><p class="cap">Stance = which direction the central bank is moving, or leaning toward, with its policy rate.</p>${stanceKey()}</section>
+
+    <section class="card"><h2>Why lower rates generally support equities (and higher rates hurt)</h2>
+      <div class="chain" style="margin:10px 0 12px"><span class="b hl">Lower rates</span><span class="x">→</span><span class="b">Cheaper borrowing → higher profits &amp; spending</span><span class="x">+</span><span class="b">Lower discount rate → higher present value of future earnings</span><span class="x">+</span><span class="b">Bonds less attractive → money moves to stocks</span><span class="x">→</span><span class="b hl">Higher equity prices</span></div>
+      <p style="margin:0;color:var(--ink-2)">Caveat: cuts driven by a severe recession can still be bad for stocks, because falling earnings outweigh the lower rates. Long-duration growth stocks (tech) are the most rate-sensitive, which is why rising 2026 rates plus AI doubts hit the Nasdaq hardest.</p></section>
+
+    <section class="card"><h2>Stock market ≠ economy</h2><ul class="dr" style="margin-top:8px">
+      <li>The FTSE 100 can rise while the UK economy struggles, because about 75% of its revenue is overseas.</li>
+      <li>A fast-growing economy doesn't guarantee good returns if valuations are already high.</li>
+      <li>Index composition matters: the Nikkei and KOSPI are chip-heavy, the FTSE is value-heavy, and MSCI EM is >40% tech.</li>
+      <li>For an international investor, currency matters: a 10% local return can shrink if the currency falls against your base currency.</li></ul></section>
+
+    <section class="card"><h2>US ↔ UK glossary</h2><div class="tbl"><table><thead><tr><th>US term</th><th>UK equivalent</th><th>Note</th></tr></thead><tbody>${gl}</tbody></table></div></section>
+  </div>`;
+}
+
+function render(){
+  const id = (location.hash || '#overview').slice(1);
+  const r = D.regions.find(x => x.id === id);
+  const cur = r ? r.id : (['playbook','targets'].includes(id) ? id : 'overview');
+  nav(cur);
+  $('#asof').textContent = 'Updated ' + D.asof;
+  $('#main').innerHTML = r ? region(r) : cur === 'playbook' ? playbook() : cur === 'targets' ? targets() : overview();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => D && render());
+async function load(first){
+  try{
+    const res = await fetch('data/markets.json?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const nd = await res.json();
+    if(first || !D || nd.asof !== D.asof){ D = nd; render(); }
+  }catch(e){
+    if(first) $('#main').innerHTML = '<div class="card">Could not load the data file (' + esc(e.message) + '). Try refreshing.</div>';
+  }
+}
+load(true);
+setInterval(() => load(false), 30*60*1000); // re-check for new data every 30 min
+</script>
+</body>
+</html>

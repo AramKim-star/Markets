@@ -1,0 +1,53 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check data file
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open('site/data/markets.json'))
+          need = ['verdict','answer','headline','indices','macro','policy','bond','targets','cycle','sectors','structure','watch','sources']
+          ids = [r['id'] for r in d['regions']]
+          assert ids == ['us','uk','eu','jp','cn','in','kr','em'], ids
+          for r in d['regions']:
+              missing = [k for k in need if k not in r]
+              assert not missing, (r['id'], missing)
+          print('markets.json OK, as of', d['asof'])
+          PY
+
+  deploy:
+    # Publishes site/ to GitHub Pages. Enable once under
+    # Settings → Pages → Build and deployment → Source: "GitHub Actions".
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
