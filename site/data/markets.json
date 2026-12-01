@@ -247,7 +247,13 @@
     "context": "20-month high; fifth straight weekly gain",
     "drivers": "A December Fed hike is fully priced in, US yields are high, and investors sought safety during the AI sell-off.",
     "meaning": "A strong dollar hurts US multinationals (overseas profits shrink when converted into dollars), tightens global financial conditions and pressures EM. It also makes imports cheaper, which helps US inflation.",
-    "investor": "For a UK or Korean investor, a stronger dollar softened November's US equity losses once converted back into pounds or won."
+    "investor": "For a UK or Korean investor, a stronger dollar softened November's US equity losses once converted back into pounds or won.",
+    "tier": "strong",
+    "setter": "Market-set (free float). The Fed moves it through interest rates; the US Treasury owns FX policy.",
+    "regime": "float",
+    "official": "The Fed is in tightening mode. A hike on 9 Dec is almost fully priced, and Governor Waller has floated a 50bp move. Markets have been scaling back hikes for 2027.",
+    "outlook": "Supported into early 2027 while the Fed stays hawkish (ING). Biggest downside risk: an AI-investment bust that forces Fed cuts and weakens the dollar (Crédit Agricole).",
+    "key": "FOMC, 9 Dec"
    }
   },
   {
@@ -458,7 +464,13 @@
     "context": "Three straight down days into month-end; GBP/EUR ≈ 1.198",
     "drivers": "The dollar rally and a wider expected US–UK rate gap; weaker UK business confidence.",
     "meaning": "A weaker pound helps the FTSE 100, because about 75% of its revenue is overseas and worth more in sterling. But it raises import prices, adding to inflation and to the BoE's case for hiking.",
-    "investor": "A sterling-based investor holding US assets gained from the move; a foreign investor holding UK assets lost a little in their own currency."
+    "investor": "A sterling-based investor holding US assets gained from the move; a foreign investor holding UK assets lost a little in their own currency.",
+    "tier": "weak",
+    "setter": "Market-set (free float). The Bank of England moves it through Bank Rate.",
+    "regime": "float",
+    "official": "The BoE hiked to 4% on 5 Nov and says energy-driven inflation is \"in the pipeline\". A further hike is being priced for 17 Dec.",
+    "outlook": "Depends on the US–UK rate gap. Another BoE hike would support the pound; weak business confidence and a faster Fed weigh on it.",
+    "key": "BoE MPC, 17 Dec"
    }
   },
   {
@@ -681,7 +693,13 @@
     "context": "Near a 19-month low",
     "drivers": "The Fed is hiking faster than the ECB, euro-area growth is slowing (weak German data), and the energy shock hurts an energy importer.",
     "meaning": "A weaker euro supports exporters (DAX, luxury) but makes dollar-priced energy dearer: more imported inflation, which keeps the ECB hawkish.",
-    "investor": "Euro-area stocks look cheaper to dollar investors, but currency losses cut their returns."
+    "investor": "Euro-area stocks look cheaper to dollar investors, but currency losses cut their returns.",
+    "tier": "weak",
+    "setter": "Market-set (free float). The ECB moves it through its deposit rate.",
+    "regime": "float",
+    "official": "A \"hawkish pause\": the ECB held on 29 Oct, but minutes show a sizeable group ready to hike. A hike to 2.75% is in play on 17 Dec.",
+    "outlook": "Stays soft while the Fed hikes faster and German data are weak. An ECB hike in December would narrow the gap and steady the euro.",
+    "key": "ECB, 17 Dec"
    }
   },
   {
@@ -878,7 +896,13 @@
     "context": "Japan has spent ≈¥27tn defending the yen in 2026; 160 is the line Tokyo defends",
     "drivers": "The rate gap: the US 10Y is about 2.3pp above JGBs, so money flows into dollars (the carry trade).",
     "meaning": "A weak yen inflates exporters' profits (Toyota, Sony), which supports the Nikkei, but it imports inflation through energy and pressures the BoJ to hike. Intervention risk is high near 160.",
-    "investor": "Foreign investors in Japanese stocks often hedge the yen. If the yen suddenly strengthens (intervention or a BoJ hike), unhedged exporters and carry trades unwind fast."
+    "investor": "Foreign investors in Japanese stocks often hedge the yen. If the yen suddenly strengthens (intervention or a BoJ hike), unhedged exporters and carry trades unwind fast.",
+    "tier": "pressure",
+    "setter": "Market-set, but the Ministry of Finance orders intervention (the BoJ carries it out). The BoJ moves it through rates.",
+    "regime": "intervene",
+    "official": "Finance Minister Katayama (13 Nov): Japan will \"respond appropriately\" and coordinate with the US. Vice-minister Mimura: \"too early to forget\" the summer intervention (¥15.4tn on 30 Jul–3 Aug, including joint buying with the US Treasury). PM Takaichi calls the weak yen problematic.",
+    "outlook": "160 per dollar is the line Tokyo defends, so a sudden yen rebound is possible. A BoJ hike to 1.50% (17–18 Dec) would also help, but the wide US–Japan rate gap keeps pressure on.",
+    "key": "BoJ, 17–18 Dec"
    }
   },
   {
@@ -1089,7 +1113,13 @@
     "context": "Yuan about 6% stronger vs the dollar over 12 months",
     "drivers": "A huge trade surplus and exporter demand for yuan. The PBoC is deliberately slowing the rally (it raised FX reserve requirements).",
     "meaning": "A managed currency: moves signal policy. A gently stronger yuan shows confidence and capital inflows but squeezes export margins; Beijing prefers stability.",
-    "investor": "Low volatility, but capital controls apply: onshore (CNY) and offshore (CNH) rates can differ."
+    "investor": "Low volatility, but capital controls apply: onshore (CNY) and offshore (CNH) rates can differ.",
+    "tier": "steady",
+    "setter": "Managed by the People's Bank of China: it sets a daily \"midpoint\" and the onshore yuan may trade only ±2% around it.",
+    "regime": "managed",
+    "official": "The PBoC has been setting the daily fix weaker than banks expect: a signal it is slowing the yuan's rise. The offshore yuan broke 6.65, a four-year high.",
+    "outlook": "Gradual, controlled appreciation. The trade surplus pushes the yuan up, but Beijing prioritises stability and leans against one-way moves.",
+    "key": "Daily fixing; LPR ~21 Dec"
    }
   },
   {
@@ -1269,7 +1299,13 @@
     "context": "Best monthly gain since Nov 2018",
     "drivers": "Record foreign equity inflows and lower crude oil (India imports most of its oil).",
     "meaning": "A stronger rupee cuts imported inflation (helping the RBI) and reflects foreign confidence. It slightly hurts IT-services exporters, which earn in dollars.",
-    "investor": "The currency boosted dollar returns: the Nifty was +13.4% in rupees and about +16.6% in dollars in November."
+    "investor": "The currency boosted dollar returns: the Nifty was +13.4% in rupees and about +16.6% in dollars in November.",
+    "tier": "strong",
+    "setter": "Managed float: market-set, but the Reserve Bank of India sells or buys dollars to smooth moves.",
+    "regime": "intervene",
+    "official": "The RBI has defended the rupee all year (it neared a record low of ~97 in May). Governor Malhotra: the RBI is \"determined to do whatever is necessary to ensure orderly movement\".",
+    "outlook": "November's rally came from equity inflows and cheaper oil. DBS sees limited scope for sustained strength and expects gradual weakening, depending on oil and the dollar.",
+    "key": "RBI MPC, 4 Dec"
    }
   },
   {
@@ -1445,7 +1481,13 @@
     "context": "2026 range 1,323–1,556; ≈1,445 at end-2025, so the won is up ≈9% this year (computed). The won-yen rate is at a 19-year low (strong won vs yen)",
     "drivers": "Chip-export boom, month-end exporter dollar sales, foreign buying of Korean stocks, and BoK hikes.",
     "meaning": "A stronger won lowers import costs and inflation, but shrinks exporters' won profits (Samsung, Hyundai). A strong won vs the yen makes Korean exports less competitive against Japanese rivals.",
-    "investor": "For Korean investors buying overseas assets, a strong won makes foreign assets cheaper to buy, but currency gains on existing USD holdings are eroding."
+    "investor": "For Korean investors buying overseas assets, a strong won makes foreign assets cheaper to buy, but currency gains on existing USD holdings are eroding.",
+    "tier": "strong",
+    "setter": "Market-set (free float). The Bank of Korea and the finance ministry smooth sharp moves.",
+    "regime": "float",
+    "official": "The BoK hiked on 26 Nov (a \"preemptive\" move), narrowing the gap with US rates to 0.75pp.",
+    "outlook": "Chip exports and foreign buying of Korean shares support the won. Main risk: a deeper AI/tech sell-off that pulls foreign money back out.",
+    "key": "BoK, Jan 2027"
    }
   },
   {
@@ -1594,9 +1636,81 @@
     "context": "Exceptions: the rupee and the won rallied",
     "drivers": "Dollar at a 20-month high and Fed hikes pull capital back to the US.",
     "meaning": "A strong dollar is the classic EM headwind: dollar debt gets more expensive, capital flows out, and local central banks may have to hike to defend their currency.",
-    "investor": "For foreign investors, currency moves can be as large as the equity moves in EM."
+    "investor": "For foreign investors, currency moves can be as large as the equity moves in EM.",
+    "tier": "weak",
+    "setter": "Varies: from free floats (Mexico, Brazil) to tightly managed (Turkey, China).",
+    "regime": "mixed",
+    "official": "Most EM central banks are hiking or intervening to defend currencies against the strong dollar.",
+    "outlook": "Headwind lasts while the Fed hikes. EM currencies usually recover once the Fed signals a peak.",
+    "key": "Fed, 9 Dec"
    }
   }
  ],
- "fxNote": "The US dollar is the world's reference currency, so each currency is shown against it. A stronger home currency means the pair moved in its favour. For USD/JPY, USD/CNY, USD/INR and USD/KRW a LOWER number means a stronger local currency."
+ "fxNote": "The US dollar is the world's reference currency, so each currency is shown against it. A stronger home currency means the pair moved in its favour. For USD/JPY, USD/CNY, USD/INR and USD/KRW a LOWER number means a stronger local currency.",
+ "fxExtra": [
+  {
+   "name": "Switzerland",
+   "pair": "USD/CHF",
+   "level": "≈0.84",
+   "move": "franc at a 19-month low mid-Nov",
+   "tier": "weak",
+   "setter": "Market-set; the Swiss National Bank (SNB) sets rates and has intervened in the past.",
+   "regime": "float",
+   "drivers": "The SNB's rate is 0% while others hike, so the franc pays no yield. It was the worst major currency in the week of 9–13 Nov.",
+   "official": "Low Swiss inflation gives the SNB little reason to hike.",
+   "outlook": "The yield disadvantage persists while others tighten. It can still jump in a crisis as a safe haven.",
+   "key": "SNB, mid-Dec"
+  },
+  {
+   "name": "Turkey",
+   "pair": "USD/TRY",
+   "level": "≈50",
+   "move": "record low",
+   "tier": "pressure",
+   "setter": "Managed by the Central Bank of Turkey, which controls the pace of depreciation and intervenes.",
+   "regime": "managed",
+   "drivers": "High inflation steadily erodes the lira; the central bank lets it slide slowly instead of all at once.",
+   "official": "The central bank is managing a controlled depreciation; more rate cuts are expected.",
+   "outlook": "Continued gradual weakening while inflation stays high.",
+   "key": "CBRT rate decision"
+  }
+ ],
+ "fxSources": [
+  {
+   "t": "Trading Economics: Japan currency (Katayama warnings), 13 Nov 2026",
+   "u": "https://tradingeconomics.com/japan/currency/news/600924"
+  },
+  {
+   "t": "China Daily HK / Xinhua: Japan warns of action to stem yen slide, 13 Nov 2026",
+   "u": "https://www.chinadailyhk.com/article/642653"
+  },
+  {
+   "t": "SCMP: Beijing trims yuan fixing, managing appreciation",
+   "u": "https://scmp.com/economy/policy/article/3372944/yuan-fixing-trimmed-despite-four-year-high-offshore-beijing-manages-pace-appreciation"
+  },
+  {
+   "t": "FXStreet / DBS: RBI defence limits rupee losses, Oct 2026",
+   "u": "https://www.fxstreet.com/news/indian-rupee-rbi-defence-limits-losses-against-us-dollar-dbs-202610161318"
+  },
+  {
+   "t": "FXStreet: what will flip the US dollar's trajectory in 2027, 10 Nov 2026",
+   "u": "https://www.fxstreet.com/news/what-will-flip-the-us-dollars-trajectory-as-inflation-cools-toward-the-feds-2-target-in-2027-202611101205"
+  },
+  {
+   "t": "Pound Sterling Live / Crédit Agricole: AI bust is the dollar's biggest 2027 risk",
+   "u": "https://www.poundsterlinglive.com/usd/23800-dollar-weaken-2027-ai-bust-fed-cuts-credit-agricole"
+  },
+  {
+   "t": "Trading Economics: Swiss franc at 19-month low, 16 Nov 2026",
+   "u": "https://tradingeconomics.com/switzerland/currency/news/601570"
+  },
+  {
+   "t": "FXStreet: Swiss franc broad-based weakness as low rates weigh, 13 Nov 2026",
+   "u": "https://www.fxstreet.com/news/swiss-franc-suffers-broad-based-weakness-as-low-interest-rates-weigh-202611131854"
+  },
+  {
+   "t": "Trading Economics: Turkish lira holds at record lows, 3 Nov 2026",
+   "u": "https://tradingeconomics.com/turkey/currency/news/597666"
+  }
+ ]
 }

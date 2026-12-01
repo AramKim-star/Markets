@@ -149,6 +149,20 @@ dl.kv dd{margin:0}
 .chain .b{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
 .chain .b.hl{border-color:var(--accent);background:var(--accent-soft)}
 .chain .x{color:var(--ink-3);font-family:var(--f-mono)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.tier h3{margin:0 0 8px;font:600 13px var(--f-body);display:flex;justify-content:space-between;align-items:center}
+.tier.strong{border-top:4px solid var(--up)}.tier.steady{border-top:4px solid var(--flat)}.tier.weak{border-top:4px solid var(--warn)}.tier.pressure{border-top:4px solid var(--down)}
+.fxc{padding:7px 0;border-top:1px solid var(--line)}.fxc:first-of-type{border-top:0}
+.fxc b{font-size:14px}.fxc .pr{font:500 12px var(--f-mono);color:var(--ink-2)}.fxc .mv{font-size:12.5px;color:var(--ink-2)}
+.arrowbar{display:flex;justify-content:space-between;font:500 11px var(--f-mono);color:var(--ink-3);margin-top:10px;letter-spacing:.04em}
+.regime{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.regime>div{padding:10px 12px;border-left:1px solid var(--line)}.regime>div:first-child{border-left:0}
+.regime h3{margin:0;font:600 13px var(--f-body)}.regime p{margin:4px 0 8px;font-size:12.5px;color:var(--ink-2)}
+.regime .tag{display:inline-block;font:500 12px var(--f-body);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:2px 3px 2px 0;background:var(--panel)}
+.tierpill{display:inline-block;font:600 11.5px var(--f-body);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tierpill.strong{background:var(--up-soft);color:var(--up)}.tierpill.steady{background:var(--flat-soft);color:var(--ink-2)}.tierpill.weak{background:var(--warn-soft);color:var(--warn)}.tierpill.pressure{background:var(--down-soft);color:var(--down)}
+@media (max-width:820px){.tiers,.regime{grid-template-columns:1fr}.regime>div{border-left:0;border-top:1px solid var(--line)}.regime>div:first-child{border-top:0}}
 @media (max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.answer{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}
 @media (max-width:820px){.grid2,.pol,.macro{grid-template-columns:1fr}.src{columns:1}}
 @media (max-width:760px){
@@ -352,8 +366,27 @@ function currencies(){
     ['Foreign investors','Boosts their returns once converted home','Cuts their returns once converted home'],
     ['Capital flows','Often a sign money is flowing in (confidence, higher rates)','Often a sign money is flowing out (risk-off, rate gap)']
   ].map(e=>`<tr><td class="nm">${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('');
+  const TIERS = [['strong','Strong','Gaining vs peers'],['steady','Steady','Little change'],['weak','Weak','Losing ground'],['pressure','Under pressure','Weakest; authorities reacting']];
+  const short = {us:'US dollar',uk:'British pound',eu:'Euro',jp:'Japanese yen',cn:'Chinese yuan',in:'Indian rupee',kr:'Korean won',em:'EM currencies'};
+  const all = D.regions.map(r => ({name: short[r.id] || r.name, href:'#'+r.id, ...r.fx})).concat((D.fxExtra||[]).map(x => ({...x, name: x.name==='Switzerland'?'Swiss franc':x.name==='Turkey'?'Turkish lira':x.name})));
+  const hasT = all.some(c => c.tier);
+  const tp = t => { const f = TIERS.find(x=>x[0]===t); return f ? `<span class="tierpill ${t}">${f[1]}</span>` : ''; };
+  const board = hasT ? `<section class="card"><h2>Strongest → weakest</h2><p class="cap">Where each currency stands against the US dollar (the dollar itself is judged against other major currencies).</p>
+    <div class="tiers">${TIERS.map(([t,l,h]) => `<div class="tier ${t}"><h3>${l}<span class="note">${h}</span></h3>${all.filter(c=>c.tier===t).map(c=>`<div class="fxc"><b>${c.href?`<a href="${c.href}">${esc(c.name)}</a>`:esc(c.name)}</b> <span class="pr">${esc(c.pair)} ${esc(c.level)}</span><div class="mv">${esc(c.move)}</div></div>`).join('') || '<div class="mv">—</div>'}</div>`).join('')}</div>
+    <div class="arrowbar"><span>◀ STRONGER</span><span>WEAKER ▶</span></div></section>` : '';
+  const REG = [['float','Free float','The market sets the price. The central bank only influences it through interest rates.'],
+               ['intervene','Float + intervention','Mostly market-set, but the authorities buy or sell their currency to stop fast moves.'],
+               ['managed','Managed','The authorities set a reference rate or the pace of change each day.']];
+  const regime = hasT ? `<section class="card"><h2>Who sets each currency?</h2><p class="cap">Most major currencies float, so "outlook" means reading the central bank. Managed ones move on official decisions.</p>
+    <div class="regime">${REG.map(([k,l,dsc]) => `<div><h3>${l}</h3><p>${dsc}</p>${all.filter(c=>c.regime===k).map(c=>`<span class="tag">${esc(c.name)}</span>`).join('')}</div>`).join('')}</div>
+    <p class="note" style="margin-top:10px">Spectrum: free float → intervention → managed → hard peg (e.g. the Hong Kong dollar, fixed at 7.75–7.85 per USD). UK equivalent: sterling is a free float; HM Treasury owns FX policy and the BoE sets Bank Rate.</p></section>` : '';
+  const out = hasT ? `<section class="card"><h2>Outlook: what the authorities are saying</h2><p class="cap">Who controls each currency, their latest signal, and where it could go next.</p>
+    <div class="tbl"><table><thead><tr><th>Currency</th><th>Who sets it</th><th>What officials say</th><th>Outlook</th><th>Next key date</th></tr></thead><tbody>${all.filter(c=>c.official).map(c=>`<tr><td class="nm">${esc(c.name)}<div style="margin-top:4px">${tp(c.tier)}</div></td><td class="sub">${esc(c.setter)}</td><td>${esc(c.official)}</td><td>${esc(c.outlook)}</td><td class="sub">${esc(c.key)}</td></tr>`).join('')}</tbody></table></div></section>` : '';
+  const extraCards = (D.fxExtra||[]).map(x => `<section class="card"><h2>${esc(x.name)} <span class="note" style="font-family:var(--f-body)">${esc(x.pair)} ${esc(x.level)}</span> ${tp(x.tier)}</h2>
+    <dl class="kv" style="margin-top:10px"><dt>Why it moved</dt><dd>${esc(x.drivers)}</dd><dt>Outlook</dt><dd>${esc(x.outlook)}</dd></dl></section>`).join('');
+  const fxSrc = (D.fxSources||[]).length ? `<section class="card"><h2>Currency sources</h2><ol class="src">${D.fxSources.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ol></section>` : '';
   return `<div class="page">
-    <div class="ph"><div><h1>Currencies</h1><p>How each region's currency is moving, why it matters, and how to interpret it.</p></div><span class="chip">As of ${esc(D.asof)}</span></div>
+    <div class="ph"><div><h1>Currencies</h1><p>Which currencies are strong or weak, why, and what the authorities that control them are signalling.</p></div><span class="chip">As of ${esc(D.asof)}</span></div>
     <section class="card"><h2>Why currencies matter</h2><p class="cap">A currency is the price of a whole country's assets to the rest of the world. It links all the other sections.</p>
       <div class="chain" style="margin:8px 0 14px"><span class="b hl">Interest-rate gap</span><span class="x">→</span><span class="b">Capital flows to the higher-yielding currency</span><span class="x">→</span><span class="b hl">Currency moves</span><span class="x">→</span><span class="b">Company profits · import prices · investor returns</span><span class="x">→</span><span class="b">Central bank reacts</span></div>
       <ul class="dr">
@@ -361,11 +394,16 @@ function currencies(){
         <li><b>Earnings translation:</b> companies earning abroad report more profit when their home currency weakens.</li>
         <li><b>Imported inflation:</b> a weak currency makes energy and imports dearer, which matters in an energy shock like 2026.</li>
         <li><b>Policy signal:</b> rate differences drive currencies, and central banks react to currencies (Japan defending 160, the PBoC slowing the yuan).</li></ul></section>
+    ${board}
+    ${out}
+    ${regime}
     <section class="card"><h2>Scorecard vs the US dollar</h2><p class="cap">${esc(D.fxNote)}</p>
       <div class="tbl"><table><thead><tr><th>Region</th><th class="num">Level</th><th>Home currency</th><th>Context</th></tr></thead><tbody>${rows}</tbody></table></div></section>
     <section class="card"><h2>How to interpret a move</h2><div class="tbl"><table><thead><tr><th>Effect on…</th><th>Home currency STRONGER</th><th>Home currency WEAKER</th></tr></thead><tbody>${eff}</tbody></table></div>
       <p class="note" style="margin-top:10px">Rule of thumb: money chases higher interest rates. When a central bank hikes faster than others (the Fed in 2026), its currency tends to strengthen.</p></section>
     ${cards}
+    ${extraCards}
+    ${fxSrc}
   </div>`;
 }
 

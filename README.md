@@ -13,7 +13,7 @@ Each region page shows:
 7. **Sectors**: news and an outperforming / underperforming / in-line status.
 8. **Structural characteristics**, things to monitor, and sources.
 
-There is also an **Overview** (all regions side by side), a **Targets vs actual** scorecard, a **Currencies** page (each currency vs the dollar, why currencies matter and how to read a move), and a **Playbook & glossary** (cycle, central-bank responses, rates → equities, US ↔ UK terms).
+There is also an **Overview** (all regions side by side), a **Targets vs actual** scorecard, a **Currencies** page (strongest → weakest board, who sets each currency, the authorities' outlook, each currency vs the dollar, and how to read a move), and a **Playbook & glossary** (cycle, central-bank responses, rates → equities, US ↔ UK terms).
 
 ## How it's built
 
