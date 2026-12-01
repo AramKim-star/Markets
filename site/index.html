@@ -248,7 +248,8 @@ function nav(cur){
   const items = D.regions.map(r => `<a href="#${r.id}" ${cur===r.id?'aria-current="page"':''}>${esc(r.short)} <span class="m ${cls(r.headline.m1)}">${r.headline.m1==null?'':(r.headline.m1>0?'+':'−')+Math.abs(r.headline.m1).toFixed(1)+'%'}</span></a>`).join('');
   $('#nav').innerHTML = `<a href="#overview" ${cur==='overview'?'aria-current="page"':''}>Overview</a>
     <div class="grp">Regions · ${esc(D.periodLabel)} %</div>${items}
-    <div class="grp">Learn</div><a href="#targets" ${cur==='targets'?'aria-current="page"':''}>Targets vs actual</a><a href="#playbook" ${cur==='playbook'?'aria-current="page"':''}>Playbook &amp; glossary</a>`;
+    <div class="grp">All regions</div><a href="#targets" ${cur==='targets'?'aria-current="page"':''}>Targets vs actual</a><a href="#currencies" ${cur==='currencies'?'aria-current="page"':''}>Currencies</a>
+    <div class="grp">Learn</div><a href="#playbook" ${cur==='playbook'?'aria-current="page"':''}>Playbook &amp; glossary</a>`;
 }
 
 function overview(){
@@ -337,6 +338,37 @@ function region(r){
   </div>`;
 }
 
+function currencies(){
+  const DIR = {stronger:['Stronger','out'], weaker:['Weaker','under'], stable:['Stable','inline']};
+  const dp = s => `<span class="st ${DIR[s][1]}">${DIR[s][0]}</span>`;
+  const rows = D.regions.map(r => `<tr><td><a class="nm" href="#${r.id}">${esc(r.name)}</a><div class="sub">${esc(r.fx.pair)}</div></td>
+    <td class="num">${esc(r.fx.level)}</td><td>${dp(r.fx.dir)}<div class="rd">${esc(r.fx.move)}</div></td><td class="sub">${esc(r.fx.context)}</td></tr>`).join('');
+  const cards = D.regions.map(r => `<section class="card"><h2>${esc(r.name)} <span class="note" style="font-family:var(--f-body)">${esc(r.fx.pair)} ${esc(r.fx.level)}</span> ${dp(r.fx.dir)}</h2>
+    <dl class="kv" style="margin-top:10px"><dt>Why it moved</dt><dd>${esc(r.fx.drivers)}</dd><dt>What it means</dt><dd>${esc(r.fx.meaning)}</dd><dt>For investors</dt><dd>${esc(r.fx.investor)}</dd></dl></section>`).join('');
+  const eff = [
+    ['Exporters','Hurt: overseas sales are worth less at home, and goods are pricier abroad','Helped: overseas profits are worth more at home (e.g. FTSE 100, Nikkei)'],
+    ['Inflation','Lower: imports and dollar-priced oil get cheaper','Higher: imported inflation, especially energy'],
+    ['Central bank','Can be less hawkish (or cut)','Pressure to hike, or to intervene to defend the currency'],
+    ['Foreign investors','Boosts their returns once converted home','Cuts their returns once converted home'],
+    ['Capital flows','Often a sign money is flowing in (confidence, higher rates)','Often a sign money is flowing out (risk-off, rate gap)']
+  ].map(e=>`<tr><td class="nm">${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('');
+  return `<div class="page">
+    <div class="ph"><div><h1>Currencies</h1><p>How each region's currency is moving, why it matters, and how to interpret it.</p></div><span class="chip">As of ${esc(D.asof)}</span></div>
+    <section class="card"><h2>Why currencies matter</h2><p class="cap">A currency is the price of a whole country's assets to the rest of the world. It links all the other sections.</p>
+      <div class="chain" style="margin:8px 0 14px"><span class="b hl">Interest-rate gap</span><span class="x">→</span><span class="b">Capital flows to the higher-yielding currency</span><span class="x">→</span><span class="b hl">Currency moves</span><span class="x">→</span><span class="b">Company profits · import prices · investor returns</span><span class="x">→</span><span class="b">Central bank reacts</span></div>
+      <ul class="dr">
+        <li><b>Your actual return</b> = local market return + currency move. The Nifty rose 13.4% in rupees but about 16.6% in dollars in November.</li>
+        <li><b>Earnings translation:</b> companies earning abroad report more profit when their home currency weakens.</li>
+        <li><b>Imported inflation:</b> a weak currency makes energy and imports dearer, which matters in an energy shock like 2026.</li>
+        <li><b>Policy signal:</b> rate differences drive currencies, and central banks react to currencies (Japan defending 160, the PBoC slowing the yuan).</li></ul></section>
+    <section class="card"><h2>Scorecard vs the US dollar</h2><p class="cap">${esc(D.fxNote)}</p>
+      <div class="tbl"><table><thead><tr><th>Region</th><th class="num">Level</th><th>Home currency</th><th>Context</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+    <section class="card"><h2>How to interpret a move</h2><div class="tbl"><table><thead><tr><th>Effect on…</th><th>Home currency STRONGER</th><th>Home currency WEAKER</th></tr></thead><tbody>${eff}</tbody></table></div>
+      <p class="note" style="margin-top:10px">Rule of thumb: money chases higher interest rates. When a central bank hikes faster than others (the Fed in 2026), its currency tends to strengthen.</p></section>
+    ${cards}
+  </div>`;
+}
+
 function targets(){
   const find = (r,k) => r.targets.rows.find(x => x.k === k);
   const cell = x => x ? `<div><b>${esc(x.actual)}</b> vs ${esc(x.target)}</div><div style="margin:4px 0">${tpill(x.status,x.k)}</div><div class="rd">${esc(x.note)}</div>` : '<span class="note">—</span>';
@@ -409,10 +441,10 @@ function playbook(){
 function render(){
   const id = (location.hash || '#overview').slice(1);
   const r = D.regions.find(x => x.id === id);
-  const cur = r ? r.id : (['playbook','targets'].includes(id) ? id : 'overview');
+  const cur = r ? r.id : (['playbook','targets','currencies'].includes(id) ? id : 'overview');
   nav(cur);
   $('#asof').textContent = 'Updated ' + D.asof;
-  $('#main').innerHTML = r ? region(r) : cur === 'playbook' ? playbook() : cur === 'targets' ? targets() : overview();
+  $('#main').innerHTML = r ? region(r) : cur === 'playbook' ? playbook() : cur === 'targets' ? targets() : cur === 'currencies' ? currencies() : overview();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => D && render());

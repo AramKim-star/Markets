@@ -194,6 +194,10 @@
     {
      "t": "SEP longer-run unemployment 4.2% (BondSavvy)",
      "u": "https://www.bondsavvy.com/fixed-income-investments-blog/fed-dot-plot"
+    },
+    {
+     "t": "DXY 104.42 on 30 Nov (Trading Economics)",
+     "u": "https://tradingeconomics.com/united-states/currency"
     }
    ],
    "bond": {
@@ -234,6 +238,16 @@
       "note": "Running well above trend."
      }
     ]
+   },
+   "fx": {
+    "pair": "DXY (dollar index)",
+    "level": "104.4",
+    "move": "≈ +2.5% in Nov",
+    "dir": "stronger",
+    "context": "20-month high; fifth straight weekly gain",
+    "drivers": "A December Fed hike is fully priced in, US yields are high, and investors sought safety during the AI sell-off.",
+    "meaning": "A strong dollar hurts US multinationals (overseas profits shrink when converted into dollars), tightens global financial conditions and pressures EM. It also makes imports cheaper, which helps US inflation.",
+    "investor": "For a UK or Korean investor, a stronger dollar softened November's US equity losses once converted back into pounds or won."
    }
   },
   {
@@ -398,6 +412,10 @@
     {
      "t": "Neutral-rate estimates by central bank (Naga)",
      "u": "https://naga.com/en/news-and-analysis/articles/when-will-interest-rates-go-down"
+    },
+    {
+     "t": "GBP/USD 1.3034 on 30 Nov (Yahoo Finance)",
+     "u": "https://uk.finance.yahoo.com/quote/GBPUSD=X/history/"
     }
    ],
    "bond": {
@@ -431,6 +449,16 @@
       "note": "Restrictive, and moving higher."
      }
     ]
+   },
+   "fx": {
+    "pair": "GBP/USD",
+    "level": "1.303",
+    "move": "down; below 1.31",
+    "dir": "weaker",
+    "context": "Three straight down days into month-end; GBP/EUR ≈ 1.198",
+    "drivers": "The dollar rally and a wider expected US–UK rate gap; weaker UK business confidence.",
+    "meaning": "A weaker pound helps the FTSE 100, because about 75% of its revenue is overseas and worth more in sterling. But it raises import prices, adding to inflation and to the BoE's case for hiking.",
+    "investor": "A sterling-based investor holding US assets gained from the move; a foreign investor holding UK assets lost a little in their own currency."
    }
   },
   {
@@ -607,6 +635,10 @@
     {
      "t": "Neutral-rate estimates by central bank (Naga)",
      "u": "https://naga.com/en/news-and-analysis/articles/when-will-interest-rates-go-down"
+    },
+    {
+     "t": "EUR/USD near 1.091 (exchangerates.org.uk)",
+     "u": "https://www.exchangerates.org.uk/news/47873/2026-11-30-pound-to-dollar-week-ahead-forecast-strong-us-data-could-trigger-1-30-test.html"
     }
    ],
    "bond": {
@@ -640,6 +672,16 @@
       "note": "At the top of the neutral range, so only just restrictive. That is why hawks want more."
      }
     ]
+   },
+   "fx": {
+    "pair": "EUR/USD",
+    "level": "1.091",
+    "move": "≈ −2.8% from 1.122 on 5 Nov",
+    "dir": "weaker",
+    "context": "Near a 19-month low",
+    "drivers": "The Fed is hiking faster than the ECB, euro-area growth is slowing (weak German data), and the energy shock hurts an energy importer.",
+    "meaning": "A weaker euro supports exporters (DAX, luxury) but makes dollar-priced energy dearer: more imported inflation, which keeps the ECB hawkish.",
+    "investor": "Euro-area stocks look cheaper to dollar investors, but currency losses cut their returns."
    }
   },
   {
@@ -790,6 +832,10 @@
     {
      "t": "Japan 10Y historical data (Investing.com)",
      "u": "https://www.investing.com/rates-bonds/japan-10-year-bond-yield-historical-data"
+    },
+    {
+     "t": "USD/JPY at 160 and intervention (TradingNEWS)",
+     "u": "https://www.tradingnews.com/news/usd-jpy-climbs-to-15991-as-yield-gap-beats-intervention-threats-16039-break-targets-16135-usd"
     }
    ],
    "bond": {
@@ -823,6 +869,16 @@
       "note": "Still at the low end of estimates, so policy is accommodative. That's why the BoJ keeps hiking even with weak GDP."
      }
     ]
+   },
+   "fx": {
+    "pair": "USD/JPY",
+    "level": "≈159.4",
+    "move": "tested 160 in mid-Nov",
+    "dir": "weaker",
+    "context": "Japan has spent ≈¥27tn defending the yen in 2026; 160 is the line Tokyo defends",
+    "drivers": "The rate gap: the US 10Y is about 2.3pp above JGBs, so money flows into dollars (the carry trade).",
+    "meaning": "A weak yen inflates exporters' profits (Toyota, Sony), which supports the Nikkei, but it imports inflation through energy and pressures the BoJ to hike. Intervention risk is high near 160.",
+    "investor": "Foreign investors in Japanese stocks often hedge the yen. If the yen suddenly strengthens (intervention or a BoJ hike), unhedged exporters and carry trades unwind fast."
    }
   },
   {
@@ -980,6 +1036,10 @@
     {
      "t": "China 2026 targets (China Daily)",
      "u": "https://www.chinadaily.com.cn/a/202603/06/WS69aa0cc3a310d6866eb3bfb7_3.html"
+    },
+    {
+     "t": "Yuan near 4-week high, fifth monthly rise (Business Recorder)",
+     "u": "https://www.brecorder.com/news/40451286/chinas-yuan-hovers-at-4-week-high-set-for-5th-straight-monthly-rise"
     }
    ],
    "bond": {
@@ -1020,6 +1080,16 @@
       "note": "Easing bias: the next move is more likely a cut."
      }
     ]
+   },
+   "fx": {
+    "pair": "USD/CNY",
+    "level": "6.652",
+    "move": "yuan ≈ flat in Nov (fifth monthly gain)",
+    "dir": "stable",
+    "context": "Yuan about 6% stronger vs the dollar over 12 months",
+    "drivers": "A huge trade surplus and exporter demand for yuan. The PBoC is deliberately slowing the rally (it raised FX reserve requirements).",
+    "meaning": "A managed currency: moves signal policy. A gently stronger yuan shows confidence and capital inflows but squeezes export margins; Beijing prefers stability.",
+    "investor": "Low volatility, but capital controls apply: onshore (CNY) and offshore (CNH) rates can differ."
    }
   },
   {
@@ -1153,6 +1223,10 @@
     {
      "t": "India 10Y ≈7.26% (Investing.com world bonds)",
      "u": "https://www.investing.com/rates-bonds/world-government-bonds"
+    },
+    {
+     "t": "Rupee best month since 2018 (NationPress)",
+     "u": "https://www.nationpress.com/national/rupee-posts-best-month-since-2018"
     }
    ],
    "bond": {
@@ -1186,6 +1260,16 @@
       "note": "Real rate (repo − CPI) is slightly negative, so policy is not yet restrictive."
      }
     ]
+   },
+   "fx": {
+    "pair": "USD/INR",
+    "level": "92.30",
+    "move": "rupee +2.8% in Nov",
+    "dir": "stronger",
+    "context": "Best monthly gain since Nov 2018",
+    "drivers": "Record foreign equity inflows and lower crude oil (India imports most of its oil).",
+    "meaning": "A stronger rupee cuts imported inflation (helping the RBI) and reflects foreign confidence. It slightly hurts IT-services exporters, which earn in dollars.",
+    "investor": "The currency boosted dollar returns: the Nifty was +13.4% in rupees and about +16.6% in dollars in November."
    }
   },
   {
@@ -1315,6 +1399,10 @@
     {
      "t": "Asia 10Y yields (Bloomberg)",
      "u": "https://www.bloomberg.com/markets/rates-bonds"
+    },
+    {
+     "t": "USD/KRW closes at 1,324.8 (TokenPost)",
+     "u": "https://www.tokenpost.com/news/investing/65157"
     }
    ],
    "bond": {
@@ -1348,6 +1436,16 @@
       "note": "Highest since Nov 2024; called 'preemptive'."
      }
     ]
+   },
+   "fx": {
+    "pair": "USD/KRW",
+    "level": "1,324.8",
+    "move": "won stronger; near the year's low for USD/KRW",
+    "dir": "stronger",
+    "context": "2026 range 1,323–1,556; ≈1,445 at end-2025, so the won is up ≈9% this year (computed). The won-yen rate is at a 19-year low (strong won vs yen)",
+    "drivers": "Chip-export boom, month-end exporter dollar sales, foreign buying of Korean stocks, and BoK hikes.",
+    "meaning": "A stronger won lowers import costs and inflation, but shrinks exporters' won profits (Samsung, Hyundai). A strong won vs the yen makes Korean exports less competitive against Japanese rivals.",
+    "investor": "For Korean investors buying overseas assets, a strong won makes foreign assets cheaper to buy, but currency gains on existing USD holdings are eroding."
    }
   },
   {
@@ -1487,7 +1585,18 @@
       "note": "See the country pages."
      }
     ]
+   },
+   "fx": {
+    "pair": "EM currencies vs USD",
+    "level": "—",
+    "move": "mostly weaker",
+    "dir": "weaker",
+    "context": "Exceptions: the rupee and the won rallied",
+    "drivers": "Dollar at a 20-month high and Fed hikes pull capital back to the US.",
+    "meaning": "A strong dollar is the classic EM headwind: dollar debt gets more expensive, capital flows out, and local central banks may have to hike to defend their currency.",
+    "investor": "For foreign investors, currency moves can be as large as the equity moves in EM."
    }
   }
- ]
+ ],
+ "fxNote": "The US dollar is the world's reference currency, so each currency is shown against it. A stronger home currency means the pair moved in its favour. For USD/JPY, USD/CNY, USD/INR and USD/KRW a LOWER number means a stronger local currency."
 }

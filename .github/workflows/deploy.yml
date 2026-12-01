@@ -22,7 +22,7 @@ jobs:
           python3 - <<'PY'
           import json
           d = json.load(open('site/data/markets.json'))
-          need = ['verdict','answer','headline','indices','macro','policy','bond','targets','cycle','sectors','structure','watch','sources']
+          need = ['verdict','answer','headline','indices','macro','policy','bond','targets','fx','cycle','sectors','structure','watch','sources']
           ids = [r['id'] for r in d['regions']]
           assert ids == ['us','uk','eu','jp','cn','in','kr','em'], ids
           for r in d['regions']:
